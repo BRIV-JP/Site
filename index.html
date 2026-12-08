@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>📚 マイ教材ライブラリ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff8ef;--fg:#2b2a33;--card:#fff;--mut:#6b6878;--line:#eadfce;--p1:#ff7a59;--p2:#1fa89a;--p3:#8a63e8;--p4:#e9a912;--p5:#3b8de8;--p6:#e8588a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a22;--fg:#f1eef7;--card:#26242f;--mut:#aaa6b8;--line:#3a3746}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.hero{border-radius:26px;padding:26px 22px;color:#fff;background:linear-gradient(135deg,#ff7a59,#e8588a 55%,#8a63e8)}
+.hero h1{margin:0;font-size:28px;line-height:1.4}.hero p{margin:4px 0 0;opacity:.95;font-size:15px}
+.tools{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+input{flex:1;min-width:180px;font:inherit;padding:10px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+.crumb{font-size:15px;color:var(--mut);margin:8px 2px}
+.crumb a{color:var(--p5);cursor:pointer;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+.card{--c:var(--p1);display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--c);border-radius:20px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 4px 0 var(--c);min-height:76px}
+.card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c)}
+.card:nth-child(6n+2){--c:var(--p2)}.card:nth-child(6n+3){--c:var(--p3)}.card:nth-child(6n+4){--c:var(--p4)}.card:nth-child(6n+5){--c:var(--p5)}.card:nth-child(6n){--c:var(--p6)}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);display:grid;place-items:center;font-size:24px}
+.nm{font-weight:700;line-height:1.4;word-break:break-all}.tp{font-size:12px;color:var(--mut);font-weight:400}
+.msg{text-align:center;color:var(--mut);padding:40px 10px}
+#viewer{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10}
+#viewer[hidden]{display:none}
+.bar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--card);border-bottom:2px solid var(--line)}
+.bar button,.bar a{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:99px;padding:6px 16px;background:var(--p5);color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer}
+.bar a{background:var(--p2)}
+#vt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="hero"><h1>📚 マイ教材ライブラリ</h1><p>タップして開こう。ファイルを追加すると、ここに自動で並ぶよ！</p></div>
+  <div class="tools"><input id="q" type="search" placeholder="🔍 ファイル名でさがす"></div>
+  <div class="crumb" id="crumb"></div>
+  <div id="list" class="grid"></div>
+  <div id="msg" class="msg"></div>
+</div>
+<div id="viewer" hidden>
+  <div class="bar"><button id="back">← 一覧へ</button><span id="vt"></span><a id="ext" target="_blank" rel="noopener">別タブで開く</a></div>
+  <iframe id="fr" title="viewer"></iframe>
+</div>
+<script>
+// ★ GitHub Pages(○○.github.io/リポジトリ名/)で開くと、ユーザー名とリポジトリ名は自動で判定されます。
+// 独自ドメインなど、自動判定できないときだけここに書いてください。
+const CONFIG = { owner: "", repo: "", hide: ["assets", "css", "js", "img", "images"] };
+
+const $ = id => document.getElementById(id);
+let owner = CONFIG.owner, repo = CONFIG.repo;
+const host = location.hostname;
+if (host.endsWith(".github.io")) {
+  owner = host.split(".")[0];
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  repo = (seg && !seg.includes(".")) ? seg : owner + ".github.io";
+}
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+const SKIP = ["index.html", "404.html", "readme.md"];
+const OK = /\.(html?|pdf|png|jpe?g|gif|webp|svg)$/i;
+let path = "", items = [];
+
+function icon(i) {
+  if (i.type === "dir") return "📁";
+  if (/\.html?$/i.test(i.name)) return "📘";
+  if (/\.pdf$/i.test(i.name)) return "📕";
+  return "🖼️";
+}
+function label(i) {
+  if (i.type === "dir") return "フォルダ";
+  return i.name.split(".").pop().toUpperCase();
+}
+function pretty(n) { return n.replace(/\.[^.]+$/, "").replace(/[_]+/g, " "); }
+
+async function load(p) {
+  path = p; $("list").textContent = ""; $("msg").textContent = "読み込み中…";
+  renderCrumb();
+  if (!owner || !repo) { $("msg").textContent = "ユーザー名とリポジトリ名を CONFIG に書いてください。"; return; }
+  try {
+    const r = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents" + (p ? "/" + enc(p) : ""));
+    if (r.status === 403) throw new Error("アクセスが多すぎるみたい。少し待ってから開き直してね。");
+    if (!r.ok) throw new Error("一覧を読み込めませんでした（" + r.status + "）。");
+    const data = await r.json();
+    items = data.filter(i => !i.name.startsWith(".") && !SKIP.includes(i.name.toLowerCase()) &&
+      (i.type === "dir" ? !CONFIG.hide.includes(i.name) : OK.test(i.name)))
+      .sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name, "ja", { numeric: true }) : a.type === "dir" ? -1 : 1));
+    render();
+  } catch (e) { $("msg").textContent = e.message; }
+}
+function renderCrumb() {
+  const c = $("crumb"); c.textContent = "";
+  const home = document.createElement("a"); home.textContent = "🏠 ホーム"; home.onclick = () => load("");
+  c.appendChild(home);
+  let acc = "";
+  path.split("/").filter(Boolean).forEach(s => {
+    acc += (acc ? "/" : "") + s; const t = acc;
+    c.appendChild(document.createTextNode(" / "));
+    const a = document.createElement("a"); a.textContent = s; a.onclick = () => load(t); c.appendChild(a);
+  });
+}
+function render() {
+  const kw = $("q").value.trim().toLowerCase();
+  const L = $("list"); L.textContent = "";
+  const shown = items.filter(i => i.name.toLowerCase().includes(kw));
+  $("msg").textContent = shown.length ? "" : (items.length ? "見つかりませんでした" : "まだファイルがありません。HTML か PDF をアップロードしてね！");
+  shown.forEach(i => {
+    const b = document.createElement("button"); b.className = "card";
+    const ic = document.createElement("span"); ic.className = "ic"; ic.textContent = icon(i);
+    const t = document.createElement("span"); t.className = "nm"; t.textContent = pretty(i.name);
+    const s = document.createElement("div"); s.className = "tp"; s.textContent = label(i); t.appendChild(s);
+    b.append(ic, t);
+    b.onclick = () => i.type === "dir" ? load(i.path) : open(i);
+    L.appendChild(b);
+  });
+}
+function open(i) {
+  const url = "./" + enc(i.path);
+  $("vt").textContent = pretty(i.name); $("ext").href = url; $("fr").src = url; $("viewer").hidden = false;
+}
+$("back").onclick = () => { $("viewer").hidden = true; $("fr").src = "about:blank"; };
+$("q").oninput = render;
+load("");
+</script>
+</body></html>
