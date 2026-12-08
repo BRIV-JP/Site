@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>化学 期末 完全攻略ブック</title>
+<meta name="claude:search" content="高校2年生向けの化学の期末試験対策ブック。カラフルなイラストと段階的な解説で、酸化数、酸化剤の反応式、溶液の性質、コロイド、電池、電気分解を学ぶ。タブレットで読みやすい参考書風のページ。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff8ef;--fg:#2b2a33;--card:#fff;--mut:#6b6878;--line:#eadfce;--a1:#ff7a59;--a2:#1fa89a;--a3:#8a63e8;--a4:#e9a912;--a5:#3b8de8;--a6:#e8588a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a22;--fg:#f1eef7;--card:#26242f;--mut:#aaa6b8;--line:#3a3746;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1a22;--fg:#f1eef7;--card:#26242f;--mut:#aaa6b8;--line:#3a3746;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.9 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 60px}
+.hero{border-radius:28px;padding:34px 22px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#ff7a59,#e8588a 55%,#8a63e8)}
+.hero small{display:inline-block;background:#ffffff33;border-radius:99px;padding:2px 14px;font-weight:700}
+.hero h1{margin:10px 0 4px;font-size:34px;line-height:1.35}
+.hero p{margin:0;opacity:.95}
+.hero svg{width:100%;max-width:340px;margin-top:8px}
+h2.toc{margin:30px 0 10px;font-size:22px}
+.tocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tc{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--c);border-radius:18px;padding:12px 14px;text-decoration:none;color:inherit;line-height:1.5}
+.tc b{flex:none;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:20px}
+.tc span{font-weight:700}.tc em{display:block;font-style:normal;font-size:13px;color:var(--mut);font-weight:400}
+.tc.soon{border-style:dashed;opacity:.6}
+.ch{margin-top:40px}
+.chh{background:var(--c);color:#fff;border-radius:24px;padding:20px 20px 16px;display:flex;gap:14px;align-items:center}
+.chh i{font-style:normal;font-size:44px;font-weight:900;line-height:1;opacity:.9}
+.chh h2{margin:0;font-size:26px;line-height:1.35}.chh p{margin:2px 0 0;font-size:14px;opacity:.95;line-height:1.5}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 8px;margin-top:18px;box-shadow:0 3px 0 var(--line)}
+.pill{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:0 14px;font-size:14px;font-weight:800;line-height:26px}
+.step h3{margin:6px 0 8px;font-size:21px;line-height:1.5}
+.step p{margin:8px 0}
+.say{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.say .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:26px}
+.say .bb{background:color-mix(in srgb,var(--c) 14%,var(--card));border-radius:6px 18px 18px 18px;padding:8px 14px;line-height:1.7}
+.box{border-radius:16px;padding:10px 14px;margin:12px 0;line-height:1.75}
+.tip{background:color-mix(in srgb,var(--a4) 18%,var(--card));border-left:6px solid var(--a4)}
+.warn{background:color-mix(in srgb,var(--a6) 15%,var(--card));border-left:6px solid var(--a6)}
+.ok{background:color-mix(in srgb,var(--a2) 15%,var(--card));border-left:6px solid var(--a2)}
+.rules{list-style:none;margin:10px 0;padding:0;counter-reset:r}
+.rules li{counter-increment:r;position:relative;margin:10px 0;padding:8px 12px 8px 54px;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,var(--card));min-height:46px}
+.rules li:before{content:counter(r);position:absolute;left:10px;top:9px;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center}
+.eq{background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:14px;padding:6px 14px;margin:10px 0;font-size:18px;overflow-x:auto;white-space:nowrap}
+.eq div{margin:6px 0}.eq .n{display:inline-block;width:1.7em;color:var(--c);font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.chips span{background:color-mix(in srgb,var(--c) 12%,var(--card));border-radius:12px;padding:4px 10px;font-size:15px;line-height:1.6}
+.chips b{color:var(--c)}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+th{background:var(--c);color:#fff;padding:6px 8px;text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 7%,var(--card))}
+details{background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:14px;padding:8px 14px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+.sum{border:3px dashed var(--c);border-radius:22px;padding:14px 18px;margin-top:18px;background:var(--card)}
+.sum h3{margin:0 0 6px;color:var(--c)}.sum ul{margin:0;padding-left:1.3em}
+svg text{font-family:inherit}
+.top{display:block;text-align:right;margin-top:14px;font-size:14px;color:var(--mut)}
+</style></head>
+<body><div class="wrap">
+
+<div class="hero">
+<small>2年生 化学</small>
+<h1>化学 期末<br>完全攻略ブック</h1>
+<p>ステップで進めば、ちゃんと解ける！</p>
+<svg viewBox="0 0 340 130" aria-hidden="true"><path d="M150 14h40v34l40 62a14 14 0 0 1-12 20H122a14 14 0 0 1-12-20l40-62z" fill="#ffffff33" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M128 92h84l18 28H110z" fill="#fff" opacity=".85"/><circle cx="165" cy="78" r="7" fill="#fff"/><circle cx="188" cy="62" r="5" fill="#fff"/><circle cx="178" cy="40" r="4" fill="#fff"/><circle cx="62" cy="40" r="14" fill="#ffd54a"/><text x="62" y="46" font-size="15" text-anchor="middle" fill="#7a4b00" font-weight="800">e⁻</text><circle cx="285" cy="72" r="16" fill="#7fe3d6"/><text x="285" y="78" font-size="14" text-anchor="middle" fill="#05524a" font-weight="800">Cl⁻</text><circle cx="260" cy="24" r="9" fill="#ffd0e0"/></svg>
+</div>
+
+<h2 class="toc">📖 もくじ</h2>
+<div class="tocg">
+<a class="tc" style="--c:var(--a1)" href="#ch1"><b>1</b><span>化学基礎の復習<em>酸化数・酸化剤（10点）</em></span></a>
+<div class="tc soon" style="--c:var(--a2)"><b>2</b><span>溶液の性質①<em>沸点・凝固点（準備中）</em></span></div>
+<div class="tc soon" style="--c:var(--a3)"><b>3</b><span>溶液の性質②<em>浸透圧（準備中）</em></span></div>
+<div class="tc soon" style="--c:var(--a4)"><b>4</b><span>コロイド<em>分類表・FeCl₃（準備中）</em></span></div>
+<div class="tc soon" style="--c:var(--a5)"><b>5</b><span>鉛蓄電池<em>反応式・変化（準備中）</em></span></div>
+<div class="tc soon" style="--c:var(--a6)"><b>6</b><span>電気分解<em>CuCl₂・AgNO₃（準備中）</em></span></div>
+</div>
+
+<section class="ch" id="ch1" style="--c:var(--a1)">
+<div class="chh"><i>1</i><div><h2>化学基礎の復習</h2><p>酸化数と酸化剤の反応式。ここは確実に点が取れるよ！</p></div></div>
+
+<div class="step"><span class="pill">STEP 1</span><h3>酸化数って、なに？</h3>
+<div class="say"><div class="av">🧑‍🔬</div><div class="bb">酸化数は「電子の貸し借りの帳簿」だよ。電子を失うと＋、もらうと−になるんだ。</div></div>
+<svg viewBox="0 0 360 130" style="width:100%;max-width:520px;display:block;margin:6px auto" aria-label="酸化と還元のイラスト"><rect x="6" y="20" width="130" height="90" rx="18" fill="#ff7a59"/><rect x="224" y="20" width="130" height="90" rx="18" fill="#3b8de8"/><text x="71" y="52" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">電子を失う</text><text x="71" y="76" font-size="20" fill="#fff" text-anchor="middle" font-weight="900">酸化</text><text x="71" y="98" font-size="13" fill="#fff" text-anchor="middle">酸化数 ↑</text><text x="289" y="52" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">電子を得る</text><text x="289" y="76" font-size="20" fill="#fff" text-anchor="middle" font-weight="900">還元</text><text x="289" y="98" font-size="13" fill="#fff" text-anchor="middle">酸化数 ↓</text><path d="M142 65h74" stroke="#e9a912" stroke-width="5" stroke-linecap="round"/><path d="M208 55l12 10-12 10" fill="none" stroke="#e9a912" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="40" r="16" fill="#ffd54a"/><text x="180" y="46" font-size="15" text-anchor="middle" fill="#7a4b00" font-weight="800">e⁻</text></svg>
+<div class="box tip">💡 <b>酸化数が増える＝酸化、減る＝還元。</b>そして、還元される物質が「酸化剤」だよ（相手を酸化するから）。</div>
+</div>
+
+<div class="step"><span class="pill">STEP 2</span><h3>酸化数を決める5つのルール</h3>
+<ol class="rules">
+<li><b>単体は 0</b><br>N₂、Fe、O₂ → すべて 0</li>
+<li><b>単原子イオンは、イオンの電荷</b><br>Zn²⁺ → +2、O²⁻ → −2</li>
+<li><b>化合物では H は +1、O は −2</b></li>
+<li><b>化合物全体の合計は 0</b></li>
+<li><b>多原子イオンの合計は、イオンの電荷</b><br>CO₃²⁻ → 合計 −2</li>
+</ol>
+<div class="box warn">⚠️ <b>例外が出る！</b><br>・NaH、CaH₂ の H は <b>−1</b>（相手が金属のとき）<br>・H₂O₂ の O は <b>−1</b></div>
+</div>
+
+<div class="step"><span class="pill">STEP 3</span><h3>いっしょに解いてみよう</h3>
+<p><b>例① CO₃²⁻ の C</b></p>
+<div class="eq"><div><span class="n">①</span>C を x とおく</div><div><span class="n">②</span>x + (−2)×3 = −2　←合計はイオンの電荷</div><div><span class="n">③</span>x − 6 = −2　→　<b>x = +4</b></div></div>
+<p><b>例② K₂Cr₂O₇ の Cr</b></p>
+<div class="eq"><div><span class="n">①</span>Cr を x とおく</div><div><span class="n">②</span>(+1)×2 + 2x + (−2)×7 = 0　←化合物は合計0</div><div><span class="n">③</span>2x = 12　→　<b>x = +6</b></div></div>
+<p><b>例③ (COOH)₂ の C</b>（まず C₂H₂O₄ に直す）</p>
+<div class="eq"><div><span class="n">①</span>2x + (+1)×2 + (−2)×4 = 0</div><div><span class="n">②</span>2x − 6 = 0　→　<b>x = +3</b></div></div>
+<div class="say"><div class="av">🧑‍🔬</div><div class="bb">コツは「分かっている原子を先に足して、残りを x にする」だよ！</div></div>
+</div>
+
+<div class="step"><span class="pill">STEP 4</span><h3>類題1 の答え（18問）</h3>
+<p>まず自分で解いて、あとで答え合わせしよう。</p>
+<details><summary>👀 答えを見る</summary>
+<div class="chips">
+<span>(1) N₂：<b>0</b></span><span>(2) Fe：<b>0</b></span><span>(3) Zn²⁺：<b>+2</b></span>
+<span>(4) O²⁻：<b>−2</b></span><span>(5) H₂S の S：<b>−2</b></span><span>(6) CH₄ の C：<b>−4</b></span>
+<span>(7) FeO の Fe：<b>+2</b></span><span>(8) Fe₂O₃ の Fe：<b>+3</b></span><span>(9) CO₃²⁻ の C：<b>+4</b></span>
+<span>(10) CuCl₂ の Cu：<b>+2</b></span><span>(11) (COOH)₂ の C：<b>+3</b></span><span>(12) K₂Cr₂O₇ の Cr：<b>+6</b></span>
+<span>(13) HCl の Cl：<b>−1</b></span><span>(14) HClO の Cl：<b>+1</b></span><span>(15) NH₄NO₃：<b>N は −3 と +5</b></span>
+<span>(16) NaH の H：<b>−1</b></span><span>(17) CaH₂ の H：<b>−1</b></span><span>(18) H₂O₂ の O：<b>−1</b></span>
+</div></details>
+<p>ざっくり地図で、どのあたりの値になるか感覚をつかもう。</p>
+<svg viewBox="0 0 380 130" style="width:100%;max-width:560px;display:block;margin:4px auto" aria-label="酸化数の数直線"><line x1="25" y1="64" x2="355" y2="64" stroke="#8a8798" stroke-width="3" stroke-linecap="round"/><g stroke="#8a8798" stroke-width="2"><path d="M25 58v12M55 58v12M85 58v12M115 58v12M145 58v12M175 58v12M205 58v12M235 58v12M265 58v12M295 58v12M325 58v12M355 58v12"/></g><g font-size="11" fill="#8a8798" text-anchor="middle"><text x="25" y="88">−4</text><text x="85" y="88">−2</text><text x="145" y="88">0</text><text x="205" y="88">+2</text><text x="265" y="88">+4</text><text x="325" y="88">+6</text><text x="355" y="88">+7</text></g><g font-size="12" font-weight="700" text-anchor="middle"><circle cx="25" cy="64" r="8" fill="#3b8de8"/><text x="30" y="40" fill="#3b8de8">CH₄の C</text><circle cx="85" cy="64" r="8" fill="#1fa89a"/><text x="85" y="108" fill="#1fa89a">H₂Sの S</text><circle cx="145" cy="64" r="8" fill="#e9a912"/><text x="145" y="40" fill="#e9a912">単体</text><circle cx="205" cy="64" r="8" fill="#8a63e8"/><text x="205" y="108" fill="#8a63e8">FeOの Fe</text><circle cx="325" cy="64" r="8" fill="#ff7a59"/><text x="320" y="108" fill="#ff7a59">K₂Cr₂O₇の Cr</text><circle cx="355" cy="64" r="8" fill="#e8588a"/><text x="345" y="40" fill="#e8588a">KMnO₄の Mn</text></g></svg>
+</div>
+
+<div class="step"><span class="pill">STEP 5</span><h3>酸化剤の反応式を自分で作る</h3>
+<p>試験では、表の反応式のうち<b>1つ</b>を書くよ。見分けるサインは <b>左辺に e⁻ がある</b>こと。</p>
+<div class="say"><div class="av">🧑‍🔬</div><div class="bb">暗記が不安でも大丈夫。<b>O → H → 電荷</b>の順に合わせれば作れるよ！</div></div>
+<p><b>例：MnO₄⁻ → Mn²⁺（酸性）</b></p>
+<div class="eq"><div><span class="n">①</span>MnO₄⁻ → Mn²⁺</div><div><span class="n">②</span><b>O を H₂O で</b>合わせる：<br>　MnO₄⁻ → Mn²⁺ + <b>4H₂O</b></div><div><span class="n">③</span><b>H を H⁺ で</b>合わせる：<br>　MnO₄⁻ + <b>8H⁺</b> → Mn²⁺ + 4H₂O</div><div><span class="n">④</span><b>電荷を e⁻ で</b>合わせる：<br>　左は −1+8 = +7、右は +2　→　左に <b>5e⁻</b></div><div><span class="n">✔</span>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</div></div>
+<p>表で全部を確認しよう（9個）。</p>
+<div class="tw"><table><tr><th>酸化剤</th><th>反応式</th><th>酸化数</th></tr>
+<tr><td>KMnO₄（酸性）</td><td>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</td><td>+7→+2</td></tr>
+<tr><td>KMnO₄（中性・塩基性）</td><td>MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻</td><td>+7→+4</td></tr>
+<tr><td>K₂Cr₂O₇</td><td>Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O</td><td>+6→+3</td></tr>
+<tr><td>ハロゲン Cl₂</td><td>Cl₂ + 2e⁻ → 2Cl⁻</td><td>0→−1</td></tr>
+<tr><td>MnO₂</td><td>MnO₂ + 4H⁺ + 2e⁻ → Mn²⁺ + 2H₂O</td><td>+4→+2</td></tr>
+<tr><td>濃硝酸</td><td>HNO₃ + H⁺ + e⁻ → NO₂ + H₂O</td><td>+5→+4</td></tr>
+<tr><td>希硝酸</td><td>HNO₃ + 3H⁺ + 3e⁻ → NO + 2H₂O</td><td>+5→+2</td></tr>
+<tr><td>熱濃硫酸</td><td>H₂SO₄ + 2H⁺ + 2e⁻ → SO₂ + 2H₂O</td><td>+6→+4</td></tr>
+<tr><td>オゾン O₃</td><td>O₃ + 2H⁺ + 2e⁻ → O₂ + H₂O</td><td>0→−2</td></tr></table></div>
+<div class="box ok">✅ <b>練習：</b>Cr₂O₇²⁻ → Cr³⁺ を、①②③④の順で自分で書いてみよう。（左辺に 14H⁺ と 6e⁻ が出れば正解）</div>
+</div>
+
+<div class="sum"><h3>🌟 1章のまとめ</h3><ul>
+<li>H は +1、O は −2。例外は <b>NaH の H（−1）</b>と <b>H₂O₂ の O（−1）</b></li>
+<li>増えれば酸化、減れば還元。酸化剤の式は <b>e⁻ が左辺</b></li>
+<li>式づくりは <b>O → H₂O、H → H⁺、電荷 → e⁻</b></li></ul></div>
+<a class="top" href="#top">▲ もくじへ戻る</a>
+</section>
+
+<p style="text-align:center;color:var(--mut);margin-top:30px">📚 第2章以降は、順番に追加していくよ！</p>
+</div></body></html>
