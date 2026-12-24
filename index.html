@@ -32,14 +32,14 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <body>
 <div class="wrap">
   <div class="hero"><h1>📚 BRIVライブラリ</h1><p>気まぐれ追加(完全不定期•不規則)</p></div>
-  <div class="tools"><input id="q" type="search" placeholder="🔍 ファイル名でさがす"></div>
+  <div class="tools"><input id="q" type="search" aria-label="ファイル名で検索" placeholder="🔍 ファイル名でさがす"></div>
   <div class="crumb" id="crumb"></div>
   <div id="list" class="grid"></div>
-  <div id="msg" class="msg"></div>
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
 </div>
 <div id="viewer" hidden>
   <div class="bar"><button id="back">← 一覧へ</button><span id="vt"></span><a id="ext" target="_blank" rel="noopener">別タブで開く</a></div>
-  <iframe id="fr" title="viewer"></iframe>
+  <iframe id="fr" title="ファイル表示" referrerpolicy="no-referrer"></iframe>
 </div>
 <script>
 // ★ GitHub Pages(○○.github.io/リポジトリ名/)で開くと、ユーザー名とリポジトリ名は自動で判定されます。
@@ -57,7 +57,7 @@ if (host.endsWith(".github.io")) {
 const enc = p => p.split("/").map(encodeURIComponent).join("/");
 const SKIP = ["index.html", "404.html", "readme.md"];
 const OK = /\.(html?|pdf|png|jpe?g|gif|webp|svg)$/i;
-let path = "", items = [];
+let path = "", items = [], loadSeq = 0;
 
 function icon(i) {
   if (i.type === "dir") return "📁";
@@ -72,19 +72,31 @@ function label(i) {
 function pretty(n) { return n.replace(/\.[^.]+$/, "").replace(/[_]+/g, " "); }
 
 async function load(p) {
+  const seq = ++loadSeq;
   path = p; $("list").textContent = ""; $("msg").textContent = "読み込み中…";
   renderCrumb();
   if (!owner || !repo) { $("msg").textContent = "ユーザー名とリポジトリ名を CONFIG に書いてください。"; return; }
   try {
-    const r = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents" + (p ? "/" + enc(p) : ""));
-    if (r.status === 403) throw new Error("アクセスが多すぎるみたい。少し待ってから開き直してね。");
+    const r = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents" + (p ? "/" + enc(p) : ""), {
+      headers: { "Accept": "application/vnd.github+json" }
+    });
+    if (r.status === 403 || r.status === 429) {
+      const remaining = r.headers.get("X-RateLimit-Remaining");
+      throw new Error(remaining === "0"
+        ? "GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。"
+        : "GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。");
+    }
     if (!r.ok) throw new Error("一覧を読み込めませんでした（" + r.status + "）。");
     const data = await r.json();
+    if (seq !== loadSeq) return;
+    if (!Array.isArray(data)) throw new Error("GitHubから予期しない形式の応答が返されました。");
     items = data.filter(i => !i.name.startsWith(".") && !SKIP.includes(i.name.toLowerCase()) &&
       (i.type === "dir" ? !CONFIG.hide.includes(i.name) : OK.test(i.name)))
       .sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name, "ja", { numeric: true }) : a.type === "dir" ? -1 : 1));
     render();
-  } catch (e) { $("msg").textContent = e.message; }
+  } catch (e) {
+    if (seq === loadSeq) $("msg").textContent = e.message || "読み込み中にエラーが発生しました。";
+  }
 }
 function renderCrumb() {
   const c = $("crumb"); c.textContent = "";
@@ -114,7 +126,18 @@ function render() {
 }
 function open(i) {
   const url = "./" + enc(i.path);
-  $("vt").textContent = pretty(i.name); $("ext").href = url; $("fr").src = url; $("viewer").hidden = false;
+  const frame = $("fr");
+  const isActiveContent = /\.html?$/i.test(i.name) || /\.svg$/i.test(i.name);
+  frame.removeAttribute("sandbox");
+  if (isActiveContent) {
+    // Run the file's own scripts, but give it an opaque origin so it cannot access this library's origin.
+    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-downloads");
+  }
+  $("vt").textContent = pretty(i.name);
+  frame.title = pretty(i.name) + " のファイル表示";
+  $("ext").href = url;
+  frame.src = url;
+  $("viewer").hidden = false;
 }
 $("back").onclick = () => { $("viewer").hidden = true; $("fr").src = "about:blank"; };
 $("q").oninput = render;
