@@ -1,5 +1,9 @@
 # BRIV-JP Site
 
+![BRIV-JP library preview](assets/briv-library-preview.svg)
+
+[Open the live site](https://briv-jp.github.io/Site/)
+
 **Small ideas, made usable.**
 
 BRIV-JP is an independent collection of small browser-based tools, learning resources, and creative experiments.
