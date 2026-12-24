@@ -12,9 +12,12 @@ Thanks for your interest!
 ## Before submitting
 
 - Keep changes focused and explain what they improve.
-- Test the affected page in a modern browser.
+- Test the affected page in a modern browser, including a narrow/mobile viewport where practical.
+- For file viewers, check that HTML/SVG content is isolated and that PDF/image files still open correctly.
+- For audio or MIDI features, test import, playback, stopping, and invalid-file handling.
+- For educational content, verify formulas, units, assumptions, and reaction conditions.
 - Avoid committing passwords, API keys, personal data, or other secrets.
-- Check the licenses of any third-party code, images, audio, fonts, or other assets you add.
+- Check the licenses and source of any third-party code, images, audio, fonts, or other assets you add. Do not assume that redrawing or tracing a photograph automatically clears the source photograph's rights.
 - Respect any project-specific license or notice.
 
 ## Issues and pull requests
