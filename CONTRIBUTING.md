@@ -22,4 +22,11 @@ Thanks for your interest!
 
 ## Issues and pull requests
 
-Use GitHub Issues to describe bugs or ideas. Pull requests are welcome; include a short summary and testing notes.
+You can use the links below to start with a simple template:
+
+- [Report a bug](https://github.com/BRIV-JP/Site/issues/new?template=bug_report.md)
+- [Suggest an idea](https://github.com/BRIV-JP/Site/issues/new?template=feature_request.md)
+
+A short description is enough to start. Screenshots, browser/device details, and steps to reproduce are helpful when relevant, but do not include passwords, private information, or other secrets.
+
+Pull requests are welcome, but they are not required. This is an independently maintained project, so responses and updates may take time and are not guaranteed.
