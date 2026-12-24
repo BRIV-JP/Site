@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIDIアートメーカー</title>
+<title>お絵描きサウンド</title>
 <style>
 :root{--bg:#fafaf7;--fg:#222;--card:#fff;--line:#ddd;--on:#e0457b;--ac:#3b6fe0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16161a;--fg:#eee;--card:#202026;--line:#3a3a44;--on:#ff6b9d;--ac:#7aa2ff}}
@@ -14,8 +14,8 @@ button,label.b{background:var(--card);color:var(--fg);border:1px solid var(--lin
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 input[type=file]{display:none}
 </style></head><body>
-<h1>🎹 MIDIアートメーカー</h1>
-<p>マスをなぞって絵を描くと、その形のまま曲になります。</p>
+<h1>🎹 お絵描きサウンド</h1>
+<p>マスをなぞって描いた絵や読み込んだ画像を、ブラウザで音にします。MIDIファイルの書き出しではなく、Web Audio APIによる音声再生です。</p>
 <canvas id="c"></canvas>
 <div class="row">
 <button class="p" id="play">▶ 再生</button>
@@ -65,12 +65,18 @@ pb.onclick=()=>{
  if(timer){clearTimeout(timer);timer=null;step=-1;pb.textContent='▶ 再生';draw();return}
  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();pb.textContent='■ 停止';step=-1;tick();
 };
-document.getElementById('clr').onclick=()=>{g=g.map(r=>r.fill(0));img=null;document.getElementById('conv').disabled=true;draw()};
+document.getElementById('clr').onclick=()=>{
+ if(timer){clearTimeout(timer);timer=null;pb.textContent='▶ 再生'}
+ step=-1;g=g.map(r=>r.fill(0));img=null;document.getElementById('conv').disabled=true;draw()
+};
 document.getElementById('heart').onclick=()=>{
  for(let r=0;r<R;r++)for(let i=0;i<C;i++){const u=((i+.5)/C*2-1)*1.4,v=-((r+.5)/R*2-1)*1.4-.15;g[r][i]=(Math.pow(u*u+v*v-1,3)-u*u*v*v*v<0)?1:0}draw()};
 document.getElementById('f').onchange=e=>{
- const f=e.target.files[0];if(!f)return;const im=new Image();
- im.onload=()=>{img=im;document.getElementById('conv').disabled=false;draw()};im.src=URL.createObjectURL(f)};
+ const f=e.target.files[0];if(!f)return;
+ const im=new Image(),url=URL.createObjectURL(f);
+ im.onload=()=>{URL.revokeObjectURL(url);img=im;document.getElementById('conv').disabled=false;draw()};
+ im.onerror=()=>{URL.revokeObjectURL(url);document.getElementById('conv').disabled=true;alert('この画像を読み込めませんでした。別の画像を選んでください。')};
+ im.src=url};
 document.getElementById('conv').onclick=()=>{
  if(!img)return;const t=document.createElement('canvas');t.width=C;t.height=R;const q=t.getContext('2d');
  q.fillStyle='#fff';q.fillRect(0,0,C,R);q.drawImage(img,0,0,C,R);const d=q.getImageData(0,0,C,R).data;
