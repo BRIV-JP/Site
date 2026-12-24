@@ -48,7 +48,6 @@ The maintainer is responsible for project ideas, planning, deciding what to publ
 
 - The Drawing Sound tool synthesizes audio in the browser; it does not create or export `.mid` files.
 - The MIDI Visual Experiment reads Standard MIDI Type 0/1 files with PPQN timing. It uses the first tempo event as the initial BPM; tempo changes later in a file are not currently followed. SMPTE-timed files and Type 2 files are not supported.
-- The illustration embedded in the MIDI Visual Experiment was drawn by the maintainer while referring to a photograph. It is separate from the MIT-licensed code. The source photograph's reuse permissions have not been established, so do not reuse or redistribute that artwork unless the relevant rights are confirmed.
 
 ## Contributing
 
