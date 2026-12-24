@@ -123,13 +123,13 @@ function render() {
     const b = document.createElement("button"); b.className = "card";
     if (i.type !== "dir") {
       const preview = document.createElement("div"); preview.className = "preview"; preview.setAttribute("aria-hidden", "true");
-      if (/\\.html?$/i.test(i.name)) {
+      if (/\.html?$/i.test(i.name)) {
         const frame = document.createElement("iframe");
         frame.loading = "lazy"; frame.title = ""; frame.tabIndex = -1;
         frame.setAttribute("sandbox", "allow-scripts allow-forms allow-downloads");
         frame.src = "./" + enc(i.path);
         preview.appendChild(frame);
-      } else if (/\\.(png|jpe?g|gif|webp)$/i.test(i.name)) {
+      } else if (/\.(png|jpe?g|gif|webp)$/i.test(i.name)) {
         const img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = "./" + enc(i.path);
         preview.appendChild(img);
       } else {
