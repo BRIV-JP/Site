@@ -53,9 +53,11 @@ The maintainer is responsible for project ideas, planning, deciding what to publ
 - The Drawing Sound tool synthesizes audio in the browser; it does not create or export `.mid` files.
 - The MIDI Visual Experiment reads Standard MIDI Type 0/1 files with PPQN timing. It uses the first tempo event as the initial BPM; tempo changes later in a file are not currently followed. SMPTE-timed files and Type 2 files are not supported.
 
-## Contributing
+## Feedback and contributing
 
-Ideas, bug reports, and improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a bug or have an idea? You can [report a bug](https://github.com/BRIV-JP/Site/issues/new?template=bug_report.md) or [suggest an idea](https://github.com/BRIV-JP/Site/issues/new?template=feature_request.md). You do not need to submit code to help.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details. Contributions are welcome, but this project does not require or promise a community response or development schedule.
 
 ## Testing
 
