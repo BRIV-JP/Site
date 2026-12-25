@@ -20,6 +20,24 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 | **MIDI Visual Experiment** (横幅を縮めると絵になるMIDI.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
 | **ひとり楽団 Studio** | A browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for beginners. |
 
+## ひとり楽団 Studio
+
+A browser-based music studio for experimenting with melodies, arranging instruments, and creating original music. It combines beginner-friendly automatic composition tools with hands-on piano-roll editing.
+
+[Open ひとり楽団 Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+
+### Main interface
+
+![ひとり楽団 Studio main interface](hitorigakudan-main.jpg)
+
+### Piano-roll editor and virtual keyboard
+
+![Piano-roll editor and virtual keyboard](hitorigakudan-piano-roll.jpg)
+
+### Automatic composition and instrument controls
+
+![Automatic composition and instrument controls](hitorigakudan-composition.jpg)
+
 ## Project files
 
 - [BRIV Library](index.html)
