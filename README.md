@@ -18,7 +18,7 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 | **Drawing Sound** (お絵描きサウンド.html) | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
 | **Chemistry Study Guide** (化学 期末 完全攻略ブック.html) | A visual study resource covering high-school chemistry topics. |
 | **MIDI Visual Experiment** (横幅を縮めると絵になるMIDI.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
-| **ひとり楽団 Studio** | |
+| **ひとり楽団 Studio** | A browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for beginners. |
 
 ## Project files
 
