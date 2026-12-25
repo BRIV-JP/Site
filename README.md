@@ -18,6 +18,7 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 | **Drawing Sound** (お絵描きサウンド.html) | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
 | **Chemistry Study Guide** (化学 期末 完全攻略ブック.html) | A visual study resource covering high-school chemistry topics. |
 | **MIDI Visual Experiment** (横幅を縮めると絵になるMIDI.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
+| **ひとり楽団 Studio** (ひとり楽団_Studio_v2_紹介追加.html) | A lightweight browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for getting started. |
 
 ## Project files
 
@@ -25,6 +26,7 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 - [Drawing Sound](%E3%81%8A%E7%B5%B5%E6%8F%8F%E3%81%8D%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89.html)
 - [Chemistry Study Guide](%E5%8C%96%E5%AD%A6%20%E6%9C%9F%E6%9C%AB%20%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%E3%83%96%E3%83%83%E3%82%AF.html)
 - [MIDI Visual Experiment](%E6%A8%AA%E5%B9%85%E3%82%92%E7%B8%AE%E3%82%81%E3%82%8B%E3%81%A8%E7%B5%B5%E3%81%AB%E3%81%AA%E3%82%8BMIDI.html)
+- [ひとり楽団 Studio](%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio_v2_%E7%B4%B9%E4%BB%8B%E8%BF%BD%E5%8A%A0.html)
 
 ## Run
 
