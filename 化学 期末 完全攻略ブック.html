@@ -782,7 +782,8 @@ dict.set("電気分解の図","Electrolysis diagram");
 const jp=/[\\u3040-\\u30ff\\u3400-\\u9fff]/;
 const button=document.getElementById("briv-chem-lang");
 const walker=document.createTreeWalker(document.querySelector(".wrap"),NodeFilter.SHOW_TEXT);
-const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);\nconst ariaNodes=[...document.querySelectorAll("[aria-label]")].map(el=>[el,el.getAttribute("aria-label")]);
+const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+const ariaNodes=[...document.querySelectorAll("[aria-label]")].map(el=>[el,el.getAttribute("aria-label")]);
 for(const n of nodes)originals.set(n,n.nodeValue);
 function render(lang){
  document.documentElement.lang=lang==="en"?"en":"ja";
@@ -814,7 +815,8 @@ function render(lang){
   }
   n.nodeValue=out;
  }
- for(const [el,ja] of ariaNodes)el.setAttribute("aria-label",lang==="en"?(dict.get(ja)||ja):ja);\n button.textContent=lang==="en"?"日本語":"English";
+ for(const [el,ja] of ariaNodes)el.setAttribute("aria-label",lang==="en"?(dict.get(ja)||ja):ja);
+ button.textContent=lang==="en"?"日本語":"English";
  button.setAttribute("aria-label",lang==="en"?"Switch to Japanese":"Switch to English");
  try{localStorage.setItem("briv-lang",lang)}catch(e){}
 }
