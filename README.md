@@ -54,7 +54,7 @@ Most projects are standalone HTML files.
 
 1. Open the relevant HTML file in a modern web browser, or visit the published GitHub Pages site if available.
 2. Some features require browser APIs such as Web Audio, file access, or network access.
-3. BRIV Library uses the GitHub Contents API to list repository files. GitHub API rate limits may apply.
+3. BRIV Library uses the GitHub Contents API to list repository files. GitHub API rate limits may apply. Its embedded preview may not support every feature; open a file in a new tab for the full experience.
 
 ## Technologies
 
