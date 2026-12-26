@@ -97,8 +97,7 @@ const FILE_META = {
   }
 };
 function supportedLanguages(i) {
-  // Folders are shared navigation; files must have an explicit manifest entry.
-  if (i.type === "dir") return ["ja","en"];
+  // Only explicitly registered tool files are shown; folders are never listed.
   return FILE_META[i.path]?.languages || [];
 }
 function displayName(i) {
@@ -150,17 +149,11 @@ function renderCrumb() {
   const c = $("crumb"); c.textContent = "";
   const home = document.createElement("a"); home.textContent = tr("home"); home.onclick = () => load("tools");
   c.appendChild(home);
-  let acc = "";
-  path.split("/").filter(Boolean).forEach(s => {
-    acc += (acc ? "/" : "") + s; const t = acc;
-    c.appendChild(document.createTextNode(" / "));
-    const a = document.createElement("a"); a.textContent = s; a.onclick = () => load(t); c.appendChild(a);
-  });
 }
 function render() {
   const kw = $("q").value.trim().toLowerCase();
   const L = $("list"); L.textContent = "";
-  const available = items.filter(i => i.type === "dir" || supportedLanguages(i).includes(lang));
+  const available = items.filter(i => i.type === "file" && supportedLanguages(i).includes(lang));
   const shown = available.filter(i => (i.name + " " + displayName(i)).toLowerCase().includes(kw));
   $("msg").textContent = shown.length ? "" : (available.length ? tr("notFound") : (items.length ? tr("emptyLanguage") : tr("empty")));
   shown.forEach(i => {
@@ -208,7 +201,7 @@ function open(i) {
 }
 $("back").onclick = () => { $("viewer").hidden = true; $("fr").src = "about:blank"; };
 $("q").oninput = render;
-load("");
+load("tools");
 applyLanguage();
 </script>
 </body></html>
