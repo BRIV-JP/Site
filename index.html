@@ -36,7 +36,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </style></head>
 <body>
 <div class="wrap">
-  <div class="hero"><h1>📚 BRIVライブラリ</h1><p>気まぐれ追加(完全不定期•不規則)</p></div>
+  <div class="hero"><div style="display:flex;justify-content:flex-end"><button id="lang" type="button" style="border:1px solid #ffffffaa;background:#ffffff22;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">English</button></div><h1 id="heroTitle">📚 BRIVライブラリ</h1><p id="heroSub">気まぐれ追加(完全不定期•不規則)</p></div>
   <div class="tools"><input id="q" type="search" aria-label="ファイル名で検索" placeholder="🔍 ファイル名でさがす"></div>
   <div class="crumb" id="crumb"></div>
   <div id="list" class="grid"></div>
@@ -52,6 +52,20 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 const CONFIG = { owner: "", repo: "", hide: ["assets", "css", "js", "img", "images"] };
 
 const $ = id => document.getElementById(id);
+let lang = localStorage.getItem("briv-lang") === "en" ? "en" : "ja";
+const words = {
+ ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:"GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。",restricted:"GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。",listError:"一覧を読み込めませんでした（{status}）。",unexpected:"GitHubから予期しない形式の応答が返されました。",error:"読み込み中にエラーが発生しました。",notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
+ en:{search:"🔍 Search files",searchAria:"Search by file name",loading:"Loading…",config:"Set the owner and repository name in CONFIG.",rate:"The GitHub API rate limit has been reached. Please wait and reload.",restricted:"Access to the GitHub API is temporarily restricted. Please wait and try again.",listError:"Could not load the file list ({status}).",unexpected:"GitHub returned an unexpected response.",error:"An error occurred while loading.",notFound:"No matching files found.",empty:"No files yet. Add an HTML or PDF file to get started!",home:"🏠 Home",folder:"Folder",open:"Open in new tab",back:"← Back to list",view:" — file preview",hero:"📚 BRIV Library",sub:"New additions whenever inspiration strikes",switch:"日本語"}
+};
+const tr=(k,v={})=>words[lang][k].replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ $("lang").textContent=tr("switch"); $("heroTitle").textContent=tr("hero"); $("heroSub").textContent=tr("sub");
+ $("q").placeholder=tr("search"); $("q").setAttribute("aria-label",tr("searchAria"));
+ $("back").textContent=tr("back"); $("ext").textContent=tr("open");
+ renderCrumb(); if(items.length) render(); else $("msg").textContent=tr("loading");
+}
+$("lang").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem("briv-lang",lang);applyLanguage();};
 let owner = CONFIG.owner, repo = CONFIG.repo;
 const host = location.hostname;
 if (host.endsWith(".github.io")) {
@@ -71,16 +85,16 @@ function icon(i) {
   return "🖼️";
 }
 function label(i) {
-  if (i.type === "dir") return "フォルダ";
+  if (i.type === "dir") return tr("folder");
   return i.name.split(".").pop().toUpperCase();
 }
 function pretty(n) { return n.replace(/\.[^.]+$/, "").replace(/[_]+/g, " "); }
 
 async function load(p) {
   const seq = ++loadSeq;
-  path = p; $("list").textContent = ""; $("msg").textContent = "読み込み中…";
+  path = p; $("list").textContent = ""; $("msg").textContent = tr("loading");
   renderCrumb();
-  if (!owner || !repo) { $("msg").textContent = "ユーザー名とリポジトリ名を CONFIG に書いてください。"; return; }
+  if (!owner || !repo) { $("msg").textContent = tr("config"); return; }
   try {
     const r = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents" + (p ? "/" + enc(p) : ""), {
       headers: { "Accept": "application/vnd.github+json" }
@@ -91,7 +105,7 @@ async function load(p) {
         ? "GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。"
         : "GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。");
     }
-    if (!r.ok) throw new Error("一覧を読み込めませんでした（" + r.status + "）。");
+    if (!r.ok) throw new Error(tr("listError",{status:r.status}));
     const data = await r.json();
     if (seq !== loadSeq) return;
     if (!Array.isArray(data)) throw new Error("GitHubから予期しない形式の応答が返されました。");
@@ -105,7 +119,7 @@ async function load(p) {
 }
 function renderCrumb() {
   const c = $("crumb"); c.textContent = "";
-  const home = document.createElement("a"); home.textContent = "🏠 ホーム"; home.onclick = () => load("");
+  const home = document.createElement("a"); home.textContent = tr("home"); home.onclick = () => load("");
   c.appendChild(home);
   let acc = "";
   path.split("/").filter(Boolean).forEach(s => {
@@ -118,7 +132,7 @@ function render() {
   const kw = $("q").value.trim().toLowerCase();
   const L = $("list"); L.textContent = "";
   const shown = items.filter(i => i.name.toLowerCase().includes(kw));
-  $("msg").textContent = shown.length ? "" : (items.length ? "見つかりませんでした" : "まだファイルがありません。HTML か PDF をアップロードしてね！");
+  $("msg").textContent = shown.length ? "" : (items.length ? tr("notFound") : tr("empty"));
   shown.forEach(i => {
     const b = document.createElement("button"); b.className = "card";
     if (i.type !== "dir") {
@@ -157,7 +171,7 @@ function open(i) {
     frame.setAttribute("sandbox", "allow-scripts allow-forms allow-downloads");
   }
   $("vt").textContent = pretty(i.name);
-  frame.title = pretty(i.name) + " のファイル表示";
+  frame.title = pretty(i.name) + tr("view");
   $("ext").href = url;
   frame.src = url;
   $("viewer").hidden = false;
@@ -165,5 +179,6 @@ function open(i) {
 $("back").onclick = () => { $("viewer").hidden = true; $("fr").src = "about:blank"; };
 $("q").oninput = render;
 load("");
+applyLanguage();
 </script>
 </body></html>

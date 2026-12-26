@@ -1,8 +1,10 @@
 # BRIV-JP Site
 
+[日本語版 README](README.ja.md) | **English**
+
 ![BRIV-JP library preview](assets/briv-library-preview.svg)
 
-[Open the live site](https://briv-jp.github.io/Site/)
+[Visit the live site](https://briv-jp.github.io/Site/)
 
 **Small ideas, made usable.**
 
@@ -15,20 +17,20 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 | Project | Description |
 |---|---|
 | **BRIV Library** | A browser-based library that lists and opens supported files from this repository using the GitHub Contents API. |
-| **Drawing Sound** (お絵描きサウンド.html) | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
-| **Chemistry Study Guide** (化学 期末 完全攻略ブック.html) | A visual study resource covering high-school chemistry topics. |
-| **MIDI Visual Experiment** (横幅を縮めると絵になるMIDI.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
-| **ひとり楽団 Studio** | A browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for beginners. |
+| **Drawing Sound** | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
+| **Chemistry Study Guide** | A visual study resource covering high-school chemistry topics. |
+| **MIDI Visual Experiment** | Load a Standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
+| **Solo Orchestra Studio (ひとり楽団 Studio)** | A browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for beginners. |
 
-## ひとり楽団 Studio
+## Solo Orchestra Studio
 
 A browser-based music studio for experimenting with melodies, arranging instruments, and creating original music. It combines beginner-friendly automatic composition tools with hands-on piano-roll editing.
 
-[Open ひとり楽団 Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+[Open Solo Orchestra Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
 
 ### Main interface
 
-![ひとり楽団 Studio main interface](hitorigakudan-main.jpg)
+![Solo Orchestra Studio main interface](hitorigakudan-main.jpg)
 
 ### Piano-roll editor and virtual keyboard
 
@@ -44,15 +46,15 @@ A browser-based music studio for experimenting with melodies, arranging instrume
 - [Drawing Sound](%E3%81%8A%E7%B5%B5%E6%8F%8F%E3%81%8D%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89.html)
 - [Chemistry Study Guide](%E5%8C%96%E5%AD%A6%20%E6%9C%9F%E6%9C%AB%20%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%E3%83%96%E3%83%83%E3%82%AF.html)
 - [MIDI Visual Experiment](%E6%A8%AA%E5%B9%85%E3%82%92%E7%B8%AE%E3%82%81%E3%82%8B%E3%81%A8%E7%B5%B5%E3%81%AB%E3%81%AA%E3%82%8BMIDI.html)
-- [ひとり楽団 Studio](%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+- [Solo Orchestra Studio](%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
 
-## Run
+## Running the projects
 
 Most projects are standalone HTML files.
 
 1. Open the relevant HTML file in a modern web browser, or visit the published GitHub Pages site if available.
-2. Some features may require browser APIs such as Web Audio, file access, or network access.
-3. The BRIV Library uses the GitHub Contents API to list repository files. GitHub API rate limits may apply.
+2. Some features require browser APIs such as Web Audio, file access, or network access.
+3. BRIV Library uses the GitHub Contents API to list repository files. GitHub API rate limits may apply.
 
 ## Technologies
 
@@ -64,14 +66,14 @@ Most projects are standalone HTML files.
 
 ## Development
 
-BRIV-JP is maintained as a personal project. Development may involve AI-assisted implementation alongside human direction, review, and testing.
+BRIV-JP is maintained as an independent personal project. Development may involve AI-assisted implementation alongside human direction, review, and testing.
 
 The maintainer is responsible for project ideas, planning, deciding what to publish, reviewing changes, and ongoing maintenance.
 
 ## Known limitations
 
-- The Drawing Sound tool synthesizes audio in the browser; it does not create or export `.mid` files.
-- The MIDI Visual Experiment reads Standard MIDI Type 0/1 files with PPQN timing. It uses the first tempo event as the initial BPM; tempo changes later in a file are not currently followed. SMPTE-timed files and Type 2 files are not supported.
+- Drawing Sound synthesizes audio in the browser; it does not create or export MIDI files.
+- MIDI Visual Experiment reads Standard MIDI Type 0/1 files with PPQN timing. It uses the first tempo event as the initial BPM; tempo changes later in a file are not currently followed. SMPTE-timed files and Type 2 files are not supported.
 
 ## Feedback and contributing
 

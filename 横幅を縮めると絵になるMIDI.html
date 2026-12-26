@@ -15,28 +15,33 @@ button,label.b{background:var(--card);color:var(--fg);border:1px solid var(--lin
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 input[type=file]{display:none}input[type=number]{width:64px;font-size:14px}
 </style></head><body>
-<h1>🎹 横幅を縮めると絵になるMIDI</h1>
+<div style="display:flex;justify-content:flex-end"><button id="lang" type="button">English</button></div><h1 id="title">🎹 横幅を縮めると絵になるMIDI</h1>
 <div id="box"><canvas id="c"></canvas></div>
 <p id="info" role="status" aria-live="polite">MIDIを読み込んでください。必要なら別の画像も選べます。</p>
-<p>対応形式：Standard MIDI Type 0 / 1、PPQN方式。最初のテンポ情報を初期BPMに使います。曲の途中で変わるテンポには未対応です。SMPTE方式・Type 2は読み込めません。</p>
+<p id="format">対応形式：Standard MIDI Type 0 / 1、PPQN方式。最初のテンポ情報を初期BPMに使います。曲の途中で変わるテンポには未対応です。SMPTE方式・Type 2は読み込めません。</p>
 <div class="row">
 <button id="top">⏮</button><button id="rw">-5秒</button><button class="p" id="play">▶</button><button id="ff">+5秒</button><span id="tm">0:00 / 0:00</span></div><input type="range" id="sk" min="0" max="1000" value="0" style="width:100%;margin-top:8px"><div class="row">
-<label class="b">MIDIを選ぶ<input type="file" id="mid"></label>
-<label class="b">別の画像を選ぶ<input type="file" id="f" accept="image/*"></label>
+<label class="b"><span id="midiLabel">MIDIを選ぶ</span><input type="file" id="mid"></label>
+<label class="b"><span id="imageLabel">別の画像を選ぶ</span><input type="file" id="f" accept="image/*"></label>
 </div>
 <div class="row">
-<label>横幅 <input type="range" id="zm" min="0" max="100" value="0">(左=縮める)</label>
+<label><span id="widthLabel">横幅</span> <input type="range" id="zm" min="0" max="100" value="0"><span id="widthHint">(左=縮める)</span></label>
 </div>
 <div class="row">
-<label><input type="checkbox" id="fit" checked> 絵に合わせる</label>
-<label>開始拍 <input type="number" id="sb" value="0" min="0"></label>
-<label>長さ <input type="number" id="ln" value="64" min="4"></label>
-<label>BPM <input type="number" id="bpm" value="120" min="40" max="300"></label>
-</div><div class="row"><label>重ね音の数 <input type="range" id="dn" min="0" max="100" value="100"></label><label>重ね音量 <input type="range" id="fv" min="0" max="100" value="10"></label><label><input type="checkbox" id="any" checked> どの音名でも埋める</label>
+<label><input type="checkbox" id="fit" checked> <span id="fitLabel">絵に合わせる</span></label>
+<label><span id="startLabel">開始拍</span> <input type="number" id="sb" value="0" min="0"></label>
+<label><span id="lengthLabel">長さ</span> <input type="number" id="ln" value="64" min="4"></label>
+<label><span id="bpmLabel">BPM</span> <input type="number" id="bpm" value="120" min="40" max="300"></label>
+</div><div class="row"><label><span id="densityLabel">重ね音の数</span> <input type="range" id="dn" min="0" max="100" value="100"></label><label><span id="volumeLabel">重ね音量</span> <input type="range" id="fv" min="0" max="100" value="10"></label><label><input type="checkbox" id="any" checked> <span id="anyLabel">どの音名でも埋める</span></label>
 </div>
-<p>やり方: 横幅を一番左にすると絵が見えます。右に動かすと普通のピアノロールになります。画面録画で撮ってください。「絵に合わせる」を外すと元の音の高さに戻ります。</p>
+<p id="howto">やり方: 横幅を一番左にすると絵が見えます。右に動かすと普通のピアノロールになります。画面録画で撮ってください。「絵に合わせる」を外すと元の音の高さに戻ります。</p>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),H=128,LO=0,HI=127,ROWS=128;
+let lang=localStorage.getItem("briv-lang")==="en"?"en":"ja";
+const T={ja:{title:"🎹 横幅を縮めると絵になるMIDI",info:"MIDIを読み込んでください。必要なら別の画像も選べます。",format:"対応形式：Standard MIDI Type 0 / 1、PPQN方式。最初のテンポ情報を初期BPMに使います。曲の途中で変わるテンポには未対応です。SMPTE方式・Type 2は読み込めません。",midi:"MIDIを選ぶ",image:"別の画像を選ぶ",width:"横幅",hint:"(左=縮める)",fit:"絵に合わせる",start:"開始拍",length:"長さ",bpm:"BPM",density:"重ね音の数",volume:"重ね音量",any:"どの音名でも埋める",howto:"やり方: 横幅を一番左にすると絵が見えます。右に動かすと普通のピアノロールになります。画面録画で撮ってください。「絵に合わせる」を外すと元の音の高さに戻ります。",play:"▶",badMidi:"このMIDIは読み込めないか、対応形式ではありません。Type 0/1・PPQN方式のファイルを選んでください。",badImage:"画像を読み込めませんでした。別の画像を選んでください。",switch:"English",placed:(h,n,f)=>"元の"+h+"/"+n+"音を絵の中に置き、重ね音を"+f+"個足しました。"},en:{title:"🎹 MIDI to Picture",info:"Load a MIDI file. You can also choose a different image.",format:"Supported: Standard MIDI Type 0/1 with PPQN timing. The first tempo event sets the initial BPM; later tempo changes are not followed. SMPTE timing and Type 2 files are not supported.",midi:"Choose MIDI",image:"Choose image",width:"Width",hint:"(left = narrower)",fit:"Fit notes to image",start:"Start beat",length:"Length",bpm:"BPM",density:"Added note density",volume:"Added note volume",any:"Fill with any pitch",howto:"How to use: Move the width slider all the way left to reveal the picture. Move it right to return to a regular piano roll. You can capture the result with screen recording. Turn off “Fit notes to image” to restore the original pitches.",play:"▶",badMidi:"Could not read this MIDI file, or its format is unsupported. Choose a Type 0/1 file using PPQN timing.",badImage:"Could not load the image. Please choose another one.",switch:"日本語",placed:(h,n,f)=>"Placed "+h+" of "+n+" original notes in the image and added "+f+" extra notes."}};
+const tr=k=>T[lang][k];
+function applyLang(){document.documentElement.lang=lang;document.title=tr("title").replace("🎹 ","");["title","format","midiLabel","imageLabel","widthLabel","widthHint","fitLabel","startLabel","lengthLabel","bpmLabel","densityLabel","volumeLabel","anyLabel","howto"].forEach(id=>{const m={title:"title",format:"format",midiLabel:"midi",imageLabel:"image",widthLabel:"width",widthHint:"hint",fitLabel:"fit",startLabel:"start",lengthLabel:"length",bpmLabel:"bpm",densityLabel:"density",volumeLabel:"volume",anyLabel:"any",howto:"howto"};$(id).textContent=tr(m[id])});$("lang").textContent=tr("switch");if(notes.length)build();else $("info").textContent=tr("info")}
+$("lang").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem("briv-lang",lang);applyLang()};
 let asp0=0,W=300,layer=null,img=null,notes=[],total=0,N=[],fitZ=1,z=1,len=64,sb=0,ac=null,master=null,iv=0,raf=0,t0=0,spb=.5,sc=1,rowH=4,end=0;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
 function readMidi(b){
@@ -97,7 +102,7 @@ function build(){stop();if(!notes.length){size();return}
    if(ok&&a<0)a=c;
    if(!ok&&a>=0){if(((r*7919+a*104729)%1000)/1000<dens){N.push({p:q,s:a/W*len,d:(c-a)/W*len,q:q,f:1});fc++}a=-1}}}
  N.sort((a,b)=>a.s-b.s);
- $('info').textContent='元の'+hit+'/'+(N.length-fc)+'音を絵の中に置き、重ね音を'+fc+'個足しました';endB=N.reduce((m,n)=>Math.max(m,n.s+n.d),0);cur=0;ui(0);size()}
+ $('info').textContent=T[lang].placed(hit,N.length-fc,fc);endB=N.reduce((m,n)=>Math.max(m,n.s+n.d),0);cur=0;ui(0);size()}
 function size(){const box=$('box').clientWidth||320,asp=asp0||(img?img.width/img.height:1.1);fitZ=box/len;
  const mz=Math.max(fitZ,Math.min(40,8000/len));z=fitZ*Math.pow(mz/fitZ,$('zm').value/100);
  rowH=Math.max(1,box/asp/ROWS);const w=len*z,h=rowH*ROWS;sc=Math.min(devicePixelRatio||1,2,16000/w);
@@ -111,7 +116,7 @@ let cur=0,playing=false,bus=null,endB=0;
 const fmt=v=>{v=Math.max(0,Math.round(v));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
 const SP=()=>60/(+$('bpm').value||120);
 function ui(pos){$('sk').value=endB?Math.min(1000,pos/endB*1000):0;$('tm').textContent=fmt(pos*SP())+' / '+fmt(endB*SP())}
-function halt(){clearInterval(iv);cancelAnimationFrame(raf);iv=0;if(bus){try{bus.disconnect()}catch(e){}bus=null}playing=false;$('play').textContent='▶'}
+function halt(){clearInterval(iv);cancelAnimationFrame(raf);iv=0;if(bus){try{bus.disconnect()}catch(e){}bus=null}playing=false;$('play').textContent=tr('play')}
 function stop(){halt();cur=0;ui(0);if(N.length&&cv.width)draw(-1)}
 function startAt(pos){halt();if(!N.length)return;
  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
@@ -134,16 +139,16 @@ $('mid').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   $('sb').value=0;$('ln').value=total;$('bpm').value=Math.round(r.bpm)||120;build();
  }catch(err){
   stop();notes=[];N=[];total=0;size();
-  $('info').textContent='このMIDIは読み込めないか、対応形式ではありません。Type 0/1・PPQN方式のファイルを選んでください。';
+  $('info').textContent=tr('badMidi');
  }finally{e.target.value=''}
 };
 $('f').onchange=e=>{
  const f=e.target.files[0];if(!f)return;
  const im=new Image(),url=URL.createObjectURL(f);
  im.onload=()=>{URL.revokeObjectURL(url);img=im;asp0=0;build()};
- im.onerror=()=>{URL.revokeObjectURL(url);$('info').textContent='画像を読み込めませんでした。別の画像を選んでください。'};
+ im.onerror=()=>{URL.revokeObjectURL(url);$('info').textContent=tr('badImage')};
  im.src=url;
 };
-$('sb').onchange=$('ln').onchange=$('dn').onchange=$('any').onchange=build;$('fit').onchange=()=>{layer=null;draw(-1)};$('zm').oninput=size;addEventListener('resize',size);size();
+$('sb').onchange=$('ln').onchange=$('dn').onchange=$('any').onchange=build;$('fit').onchange=()=>{layer=null;draw(-1)};$('zm').oninput=size;addEventListener('resize',size);size();applyLang();
 
 </script></body></html>

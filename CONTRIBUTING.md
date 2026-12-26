@@ -1,5 +1,7 @@
 # Contributing to BRIV-JP
 
+[日本語版](CONTRIBUTING.ja.md) | **English**
+
 Thanks for your interest!
 
 ## Ways to contribute
@@ -17,7 +19,7 @@ Thanks for your interest!
 - For audio or MIDI features, test import, playback, stopping, and invalid-file handling.
 - For educational content, verify formulas, units, assumptions, and reaction conditions.
 - Avoid committing passwords, API keys, personal data, or other secrets.
-- Check the licenses and source of any third-party code, images, audio, fonts, or other assets you add. Do not assume that redrawing or tracing a photograph automatically clears the source photograph's rights.
+- Check the licenses and sources of any third-party code, images, audio, fonts, or other assets you add. Redrawing or tracing an image does not automatically grant permission to reuse the original.
 - Respect any project-specific license or notice.
 
 ## Issues and pull requests
@@ -27,6 +29,6 @@ You can use the links below to start with a simple template:
 - [Report a bug](https://github.com/BRIV-JP/Site/issues/new?template=bug_report.md)
 - [Suggest an idea](https://github.com/BRIV-JP/Site/issues/new?template=feature_request.md)
 
-A short description is enough to start. Screenshots, browser/device details, and steps to reproduce are helpful when relevant, but do not include passwords, private information, or other secrets.
+A short description is enough to get started. Screenshots, browser/device details, and steps to reproduce are helpful when relevant. Do not include passwords, private information, or other secrets.
 
 Pull requests are welcome, but they are not required. This is an independently maintained project, so responses and updates may take time and are not guaranteed.
