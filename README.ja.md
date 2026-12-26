@@ -1,5 +1,7 @@
 # BRIV-JP Site
 
+[English](README.md) | **日本語**
+
 ![BRIV-JP library preview](assets/briv-library-preview.svg)
 
 [Open the live site](https://briv-jp.github.io/Site/)
