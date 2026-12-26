@@ -86,15 +86,15 @@ const FILE_META = {
 function supportedLanguages(i) {
   const meta = FILE_META[i.name];
   if (meta) return meta.languages;
-  const suffix = i.name.match(/[._-](ja|en)(?=\\.[^.]+$)/i);
+  const suffix = i.name.match(/[._-](ja|en)(?=\.[^.]+$)/i);
   if (suffix) return [suffix[1].toLowerCase()];
-  if (i.type === "dir" || /\\.(png|jpe?g|gif|webp|svg)$/i.test(i.name)) return ["ja","en"];
+  if (i.type === "dir" || /\.(png|jpe?g|gif|webp|svg)$/i.test(i.name)) return ["ja","en"];
   return /[ぁ-んァ-ヶ一-龠]/.test(i.name) ? ["ja"] : ["en"];
 }
 function displayName(i) {
   const meta = FILE_META[i.name];
   if (meta) return meta.title[lang] || meta.title.ja;
-  return pretty(i.name.replace(/[._-](ja|en)(?=\\.[^.]+$)/i,""));
+  return pretty(i.name.replace(/[._-](ja|en)(?=\.[^.]+$)/i,""));
 }
 const SKIP = ["index.html", "404.html", "readme.md"];
 const OK = /\.(html?|pdf|png|jpe?g|gif|webp|svg)$/i;
