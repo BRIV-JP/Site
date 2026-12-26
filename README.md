@@ -26,27 +26,27 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 
 A browser-based music studio for experimenting with melodies, arranging instruments, and creating original music. It combines beginner-friendly automatic composition tools with hands-on piano-roll editing.
 
-[Open Solo Orchestra Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+[Open Solo Orchestra Studio](https://briv-jp.github.io/Site/tools/solo-orchestra-studio.html)
 
 ### Main interface
 
-![Solo Orchestra Studio main interface](hitorigakudan-main.jpg)
+![Solo Orchestra Studio main interface](assets/screenshots/hitorigakudan-main.jpg)
 
 ### Piano-roll editor and virtual keyboard
 
-![Piano-roll editor and virtual keyboard](hitorigakudan-piano-roll.jpg)
+![Piano-roll editor and virtual keyboard](assets/screenshots/hitorigakudan-piano-roll.jpg)
 
 ### Automatic composition and instrument controls
 
-![Automatic composition and instrument controls](hitorigakudan-composition.jpg)
+![Automatic composition and instrument controls](assets/screenshots/hitorigakudan-composition.jpg)
 
 ## Project files
 
 - [BRIV Library](index.html)
-- [Drawing Sound](%E3%81%8A%E7%B5%B5%E6%8F%8F%E3%81%8D%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89.html)
-- [Chemistry Study Guide](%E5%8C%96%E5%AD%A6%20%E6%9C%9F%E6%9C%AB%20%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%E3%83%96%E3%83%83%E3%82%AF.html)
-- [MIDI Visual Experiment](%E6%A8%AA%E5%B9%85%E3%82%92%E7%B8%AE%E3%82%81%E3%82%8B%E3%81%A8%E7%B5%B5%E3%81%AB%E3%81%AA%E3%82%8BMIDI.html)
-- [Solo Orchestra Studio](%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+- [Drawing Sound](tools/drawing-sound.html)
+- [Chemistry Study Guide](tools/chemistry-study-guide.html)
+- [MIDI Visual Experiment](tools/midi-visual-experiment.html)
+- [Solo Orchestra Studio](tools/solo-orchestra-studio.html)
 
 ## Running the projects
 
