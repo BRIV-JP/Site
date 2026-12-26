@@ -746,10 +746,43 @@ dict.set("Ag⁺ + e⁻ → Ag（銀が析出）","Ag⁺ + e⁻ → Ag (silver is
 dict.set("2H₂O → O₂ + 4H⁺ + 4e⁻（酸素が発生）","2H₂O → O₂ + 4H⁺ + 4e⁻ (oxygen gas is produced)");
 dict.set("電気量","Electric charge");
 dict.set("✅ どこでも同じ流れ：","✅ The same sequence applies every time:");
+dict.set("電子を失う","Loses electrons");
+dict.set("酸化","Oxidation");
+dict.set("酸化数 ↑","Oxidation number ↑");
+dict.set("電子を得る","Gains electrons");
+dict.set("還元","Reduction");
+dict.set("酸化数 ↓","Oxidation number ↓");
+dict.set("CH₄の C","C in CH₄");
+dict.set("H₂Sの S","S in H₂S");
+dict.set("単体","Element");
+dict.set("FeOの Fe","Fe in FeO");
+dict.set("K₂Cr₂O₇の Cr","Cr in K₂Cr₂O₇");
+dict.set("KMnO₄の Mn","Mn in KMnO₄");
+dict.set("温度","Temperature");
+dict.set("時間","Time");
+dict.set("純溶媒（水平）","Pure solvent (horizontal plateau)");
+dict.set("溶液（右下がり）","Solution (sloping downward)");
+dict.set("純水","Pure water");
+dict.set("半透膜","Semipermeable membrane");
+dict.set("にごり","Suspension");
+dict.set("1 nm 未満","Less than 1 nm");
+dict.set("100 nm 超","Over 100 nm");
+dict.set("Pb（負極）","Pb (negative electrode)");
+dict.set("PbO₂（正極）","PbO₂ (positive electrode)");
+dict.set("希硫酸 H₂SO₄","Dilute sulfuric acid, H₂SO₄");
+dict.set("電源","Power supply");
+dict.set("陰極：還元","Cathode: reduction");
+dict.set("陽極：酸化","Anode: oxidation");
+dict.set("酸化と還元のイラスト","Illustration of oxidation and reduction");
+dict.set("冷却曲線","Cooling curve");
+dict.set("浸透圧のイラスト","Illustration of osmotic pressure");
+dict.set("粒子の大きさ","Particle sizes");
+dict.set("鉛蓄電池の構造","Structure of a lead–acid battery");
+dict.set("電気分解の図","Electrolysis diagram");
 const jp=/[\\u3040-\\u30ff\\u3400-\\u9fff]/;
 const button=document.getElementById("briv-chem-lang");
 const walker=document.createTreeWalker(document.querySelector(".wrap"),NodeFilter.SHOW_TEXT);
-const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);\nconst ariaNodes=[...document.querySelectorAll("[aria-label]")].map(el=>[el,el.getAttribute("aria-label")]);
 for(const n of nodes)originals.set(n,n.nodeValue);
 function render(lang){
  document.documentElement.lang=lang==="en"?"en":"ja";
@@ -781,7 +814,7 @@ function render(lang){
   }
   n.nodeValue=out;
  }
- button.textContent=lang==="en"?"日本語":"English";
+ for(const [el,ja] of ariaNodes)el.setAttribute("aria-label",lang==="en"?(dict.get(ja)||ja):ja);\n button.textContent=lang==="en"?"日本語":"English";
  button.setAttribute("aria-label",lang==="en"?"Switch to Japanese":"Switch to English");
  try{localStorage.setItem("briv-lang",lang)}catch(e){}
 }
