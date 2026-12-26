@@ -26,6 +26,8 @@ input{flex:1;min-width:180px;font:inherit;padding:10px 16px;border-radius:99px;b
 .ic{flex:none;width:42px;height:42px;border-radius:13px;background:var(--c);display:grid;place-items:center;font-size:22px}
 .nm{font-weight:700;line-height:1.4;word-break:break-word;min-width:0}.tp{font-size:12px;color:var(--mut);font-weight:400}
 .msg{text-align:center;color:var(--mut);padding:40px 10px}
+#previewNotice{padding:9px 14px;background:#fff3d6;color:#76520a;border-bottom:1px solid #ead9ad;font-size:13px;line-height:1.5}
+@media (prefers-color-scheme:dark){#previewNotice{background:#3a3020;color:#f5d99a;border-color:#55472e}}
 #viewer{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10}
 #viewer[hidden]{display:none}
 .bar{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--card);border-bottom:2px solid var(--line)}
@@ -44,6 +46,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </div>
 <div id="viewer" hidden>
   <div class="bar"><button id="back">← 一覧へ</button><span id="vt"></span><a id="ext" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div id="previewNotice" role="note"></div>
   <iframe id="fr" title="ファイル表示" referrerpolicy="no-referrer"></iframe>
 </div>
 <script>
@@ -54,15 +57,15 @@ const CONFIG = { owner: "", repo: "", hide: ["assets", "css", "js", "img", "imag
 const $ = id => document.getElementById(id);
 let lang = localStorage.getItem("briv-lang") === "en" ? "en" : "ja";
 const words = {
- ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:"GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。",restricted:"GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。",listError:"一覧を読み込めませんでした（{status}）。",unexpected:"GitHubから予期しない形式の応答が返されました。",error:"読み込み中にエラーが発生しました。",notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",emptyLanguage:"この言語で表示できるファイルはまだありません。",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
- en:{search:"🔍 Search files",searchAria:"Search by file name",loading:"Loading…",config:"Set the owner and repository name in CONFIG.",rate:"The GitHub API rate limit has been reached. Please wait and reload.",restricted:"Access to the GitHub API is temporarily restricted. Please wait and try again.",listError:"Could not load the file list ({status}).",unexpected:"GitHub returned an unexpected response.",error:"An error occurred while loading.",notFound:"No matching files found.",empty:"No files yet. Add an HTML or PDF file to get started!",emptyLanguage:"No files are available in this language yet.",home:"🏠 Home",folder:"Folder",open:"Open in new tab",back:"← Back to list",view:" — file preview",hero:"📚 BRIV Library",sub:"New additions whenever inspiration strikes",switch:"日本語"}
+ ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:"GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。",restricted:"GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。",listError:"一覧を読み込めませんでした（{status}）。",unexpected:"GitHubから予期しない形式の応答が返されました。",error:"読み込み中にエラーが発生しました。",notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",emptyLanguage:"この言語で表示できるファイルはまだありません。",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",previewNotice:"⚠️ ライブラリ内のプレビューでは、一部の機能が正常に動作しない場合があります。すべての機能を利用するには「別タブで開く」を選択してください。",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
+ en:{search:"🔍 Search files",searchAria:"Search by file name",loading:"Loading…",config:"Set the owner and repository name in CONFIG.",rate:"The GitHub API rate limit has been reached. Please wait and reload.",restricted:"Access to the GitHub API is temporarily restricted. Please wait and try again.",listError:"Could not load the file list ({status}).",unexpected:"GitHub returned an unexpected response.",error:"An error occurred while loading.",notFound:"No matching files found.",empty:"No files yet. Add an HTML or PDF file to get started!",emptyLanguage:"No files are available in this language yet.",home:"🏠 Home",folder:"Folder",open:"Open in new tab",back:"← Back to list",previewNotice:"⚠️ Some features may not work correctly in the library preview. For the full experience, select “Open in new tab”.",view:" — file preview",hero:"📚 BRIV Library",sub:"New additions whenever inspiration strikes",switch:"日本語"}
 };
 const tr=(k,v={})=>words[lang][k].replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");
 function applyLanguage(){
  document.documentElement.lang=lang;
  $("lang").textContent=tr("switch"); $("heroTitle").textContent=tr("hero"); $("heroSub").textContent=tr("sub");
  $("q").placeholder=tr("search"); $("q").setAttribute("aria-label",tr("searchAria"));
- $("back").textContent=tr("back"); $("ext").textContent=tr("open");
+ $("back").textContent=tr("back"); $("ext").textContent=tr("open"); $("previewNotice").textContent=tr("previewNotice");
  renderCrumb(); if(items.length) render(); else $("msg").textContent=tr("loading");
 }
 $("lang").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem("briv-lang",lang);applyLanguage();};
