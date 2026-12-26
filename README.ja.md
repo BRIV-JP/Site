@@ -2,91 +2,91 @@
 
 [English](README.md) | **日本語**
 
-![BRIV-JP library preview](assets/briv-library-preview.svg)
+![BRIV-JPライブラリのプレビュー](assets/briv-library-preview.svg)
 
-[Open the live site](https://briv-jp.github.io/Site/)
+[公開サイトを見る](https://briv-jp.github.io/Site/)
 
-**Small ideas, made usable.**
+**小さなアイデアを、使えるかたちに。**
 
-BRIV-JP is an independent collection of small browser-based tools, learning resources, and creative experiments.
+BRIV-JPは、ブラウザー上で動作する小さなツール、学習用コンテンツ、創作実験などを公開している個人プロジェクトです。
 
-The projects are driven by curiosity: trying an idea, making it work in a browser, and sharing it in case someone else finds it useful.
+好奇心を出発点に、アイデアを試し、ブラウザー上で動くかたちにして、誰かの役に立つかもしれないものとして共有しています。
 
-## Projects
+## プロジェクト
 
-| Project | Description |
+| プロジェクト | 説明 |
 |---|---|
-| **BRIV Library** | A browser-based library that lists and opens supported files from this repository using the GitHub Contents API. |
-| **Drawing Sound** (お絵描きサウンド.html) | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
-| **Chemistry Study Guide** (化学 期末 完全攻略ブック.html) | A visual study resource covering high-school chemistry topics. |
-| **MIDI Visual Experiment** (横幅を縮めると絵になるMIDI.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
-| **ひとり楽団 Studio** | A browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for beginners. |
+| **BRIVライブラリ** | GitHub Contents APIを利用して、このリポジトリ内の対応ファイルを一覧表示し、ブラウザー上で開けるライブラリです。 |
+| **お絵描きサウンド** | グリッドに絵を描いたり画像を読み込んだりして、Web Audio APIによる合成音として再生できます。MIDIファイルの書き出しには対応していません。 |
+| **化学 期末 完全攻略ブック** | 高校化学の内容を扱う、視覚的に学べる学習教材です。 |
+| **横幅を縮めると絵になるMIDI** | 標準MIDIファイルを読み込み、音符を画像のようなピアノロールに配置する実験ツールです。現在はPPQN方式のType 0/1に対応していますが、ファイル途中のテンポ変更は反映されません。 |
+| **ひとり楽団 Studio** | 自動作曲、コード伴奏、ピアノロール編集、MIDIの読み込み・書き出し、MP3書き出しに対応したブラウザー上の音楽制作ツールです。初心者向けのガイドも内蔵しています。 |
 
 ## ひとり楽団 Studio
 
-A browser-based music studio for experimenting with melodies, arranging instruments, and creating original music. It combines beginner-friendly automatic composition tools with hands-on piano-roll editing.
+メロディーを試したり、楽器を組み合わせたり、オリジナルの音楽を作ったりできるブラウザー上の音楽スタジオです。初心者でも使いやすい自動作曲機能と、ピアノロールによる手動編集機能を備えています。
 
-[Open ひとり楽団 Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+[ひとり楽団 Studioを開く](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
 
-### Main interface
+### メイン画面
 
-![ひとり楽団 Studio main interface](hitorigakudan-main.jpg)
+![ひとり楽団 Studioのメイン画面](hitorigakudan-main.jpg)
 
-### Piano-roll editor and virtual keyboard
+### ピアノロールエディターとバーチャルキーボード
 
-![Piano-roll editor and virtual keyboard](hitorigakudan-piano-roll.jpg)
+![ピアノロールエディターとバーチャルキーボード](hitorigakudan-piano-roll.jpg)
 
-### Automatic composition and instrument controls
+### 自動作曲と楽器の設定
 
-![Automatic composition and instrument controls](hitorigakudan-composition.jpg)
+![自動作曲と楽器の設定](hitorigakudan-composition.jpg)
 
-## Project files
+## プロジェクトのファイル
 
-- [BRIV Library](index.html)
-- [Drawing Sound](%E3%81%8A%E7%B5%B5%E6%8F%8F%E3%81%8D%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89.html)
-- [Chemistry Study Guide](%E5%8C%96%E5%AD%A6%20%E6%9C%9F%E6%9C%AB%20%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%E3%83%96%E3%83%83%E3%82%AF.html)
-- [MIDI Visual Experiment](%E6%A8%AA%E5%B9%85%E3%82%92%E7%B8%AE%E3%82%81%E3%82%8B%E3%81%A8%E7%B5%B5%E3%81%AB%E3%81%AA%E3%82%8BMIDI.html)
+- [BRIVライブラリ](index.html)
+- [お絵描きサウンド](%E3%81%8A%E7%B5%B5%E6%8F%8F%E3%81%8D%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89.html)
+- [化学 期末 完全攻略ブック](%E5%8C%96%E5%AD%A6%20%E6%9C%9F%E6%9C%AB%20%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%E3%83%96%E3%83%83%E3%82%AF.html)
+- [横幅を縮めると絵になるMIDI](%E6%A8%AA%E5%B9%85%E3%82%92%E7%B8%AE%E3%82%81%E3%82%8B%E3%81%A8%E7%B5%B5%E3%81%AB%E3%81%AA%E3%82%8BMIDI.html)
 - [ひとり楽団 Studio](%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
 
-## Run
+## 実行方法
 
-Most projects are standalone HTML files.
+多くのプロジェクトは、単体のHTMLファイルとして動作します。
 
-1. Open the relevant HTML file in a modern web browser, or visit the published GitHub Pages site if available.
-2. Some features may require browser APIs such as Web Audio, file access, or network access.
-3. The BRIV Library uses the GitHub Contents API to list repository files. GitHub API rate limits may apply.
+1. 対象のHTMLファイルを最新のWebブラウザーで開くか、公開されている場合はGitHub Pagesのサイトにアクセスしてください。
+2. 機能によっては、Web Audio、ファイルアクセス、ネットワークアクセスなどのブラウザーAPIが必要です。
+3. BRIVライブラリはGitHub Contents APIを使ってリポジトリ内のファイルを一覧表示します。GitHub APIの利用制限に達すると、一時的に一覧を取得できない場合があります。
 
-## Technologies
+## 使用技術
 
 - HTML
 - CSS
 - JavaScript
-- Browser APIs
+- ブラウザーAPI
 - GitHub Contents API
 
-## Development
+## 開発について
 
-BRIV-JP is maintained as a personal project. Development may involve AI-assisted implementation alongside human direction, review, and testing.
+BRIV-JPは個人で運営している独立したプロジェクトです。開発では、企画や方針の決定、人による確認・テストとあわせて、AIを実装の補助に利用する場合があります。
 
-The maintainer is responsible for project ideas, planning, deciding what to publish, reviewing changes, and ongoing maintenance.
+プロジェクトのアイデア、計画、公開する内容の決定、変更の確認、継続的な保守は、メンテナーが担当しています。
 
-## Known limitations
+## 既知の制限事項
 
-- The Drawing Sound tool synthesizes audio in the browser; it does not create or export `.mid` files.
-- The MIDI Visual Experiment reads Standard MIDI Type 0/1 files with PPQN timing. It uses the first tempo event as the initial BPM; tempo changes later in a file are not currently followed. SMPTE-timed files and Type 2 files are not supported.
+- お絵描きサウンドはブラウザー上で音を合成するツールです。MIDIファイル（.mid）の作成・書き出しには対応していません。
+- 横幅を縮めると絵になるMIDIは、PPQN方式のStandard MIDI Type 0/1に対応しています。最初のテンポイベントを初期BPMとして使用し、その後のテンポ変更には現在対応していません。SMPTEタイミング方式とType 2ファイルも未対応です。
 
-## Feedback and contributing
+## フィードバック・コントリビューション
 
-Found a bug or have an idea? You can [report a bug](https://github.com/BRIV-JP/Site/issues/new?template=bug_report.md) or [suggest an idea](https://github.com/BRIV-JP/Site/issues/new?template=feature_request.md). You do not need to submit code to help.
+不具合を見つけた場合やアイデアがある場合は、[不具合を報告](https://github.com/BRIV-JP/Site/issues/new?template=bug_report.md)したり、[アイデアを提案](https://github.com/BRIV-JP/Site/issues/new?template=feature_request.md)したりできます。コードを提出する必要はありません。
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details. Contributions are welcome, but this project does not require or promise a community response or development schedule.
+詳しくは[コントリビューションガイド](CONTRIBUTING.ja.md)をご覧ください。貢献は歓迎しますが、個人プロジェクトのため、返信や更新の時期・頻度を保証するものではありません。
 
-## Testing
+## テスト
 
-Before publishing a change, manually check the affected page in a current desktop browser and, where practical, a mobile browser. For the MIDI tools, test playback, stop, and file-import error handling. For the library, test navigation, search, and opening HTML/PDF/image files.
+変更を公開する前に、対象ページを現在のデスクトップブラウザーで手動確認し、可能であればモバイルブラウザーでも確認してください。MIDI関連ツールでは、再生・停止・ファイル読み込みエラーへの対応を確認してください。ライブラリでは、フォルダー移動、検索、HTML/PDF/画像ファイルの表示を確認してください。
 
-## License
+## ライセンス
 
-Unless a project or file contains a separate notice, original code in this repository is intended to be available under the MIT License. See [LICENSE](LICENSE).
+個別の表記がない限り、このリポジトリ内のオリジナルコードはMIT Licenseで公開することを意図しています。詳しくは[LICENSE](LICENSE)をご覧ください。
 
-Third-party libraries, media, artwork, sample files, and other externally sourced materials remain subject to their own licenses and terms. Check individual notices before reuse.
+サードパーティ製ライブラリ、メディア、イラスト、サンプルファイル、その他外部から取得した素材には、それぞれのライセンスや利用条件が適用されます。再利用する前に、個別の表記を確認してください。
