@@ -14,23 +14,29 @@ button,label.b{background:var(--card);color:var(--fg);border:1px solid var(--lin
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 input[type=file]{display:none}
 </style></head><body>
-<h1>🎹 お絵描きサウンド</h1>
-<p>マスをなぞって描いた絵や読み込んだ画像を、ブラウザで音にします。MIDIファイルの書き出しではなく、Web Audio APIによる音声再生です。</p>
+<div style="display:flex;justify-content:flex-end"><button id="lang" type="button">English</button></div><h1 id="title">🎹 お絵描きサウンド</h1>
+<p id="desc">マスをなぞって描いた絵や読み込んだ画像を、ブラウザで音にします。MIDIファイルの書き出しではなく、Web Audio APIによる音声再生です。</p>
 <canvas id="c"></canvas>
 <div class="row">
-<button class="p" id="play">▶ 再生</button>
+<button class="p" id="play" id="play">▶ 再生</button>
 <button id="clr">消す</button>
 <button id="heart">ハート</button>
-<label class="b">画像を読み込む<input type="file" id="f" accept="image/*"></label>
+<label class="b"><span id="loadImg">画像を読み込む</span><input type="file" id="f" accept="image/*"></label>
 <button id="conv" disabled>画像を音符にする</button>
 </div>
 <div class="row">
 <label>音階
 <select id="sc"><option value="p">ペンタトニック(きれい)</option><option value="c">半音すべて</option></select></label>
-<label>テンポ <input type="range" id="bpm" min="60" max="240" value="140"></label>
+<label><span id="tempoLabel">テンポ</span> <input type="range" id="bpm" min="60" max="240" value="140"></label>
 </div>
 <script>
 const C=32,R=24,cv=document.getElementById('c'),x=cv.getContext('2d');
+let lang=localStorage.getItem("briv-lang")==="en"?"en":"ja";
+const T={ja:{title:"🎹 お絵描きサウンド",desc:"マスをなぞって描いた絵や読み込んだ画像を、ブラウザで音にします。MIDIファイルの書き出しではなく、Web Audio APIによる音声再生です。",play:"▶ 再生",stop:"■ 停止",clear:"消す",heart:"ハート",load:"画像を読み込む",convert:"画像を音符にする",scale:"音階",penta:"ペンタトニック(きれい)",all:"半音すべて",tempo:"テンポ",badImage:"この画像を読み込めませんでした。別の画像を選んでください。",switch:"English"},en:{title:"🎹 Drawing Sound",desc:"Draw on the grid or load an image to turn it into sound in your browser. Audio is synthesized with the Web Audio API; MIDI export is not supported.",play:"▶ Play",stop:"■ Stop",clear:"Clear",heart:"Heart",load:"Load image",convert:"Convert image to notes",scale:"Scale",penta:"Pentatonic (pleasant)",all:"All semitones",tempo:"Tempo",badImage:"Could not load this image. Please choose another one.",switch:"日本語"}};
+function tr(k){return T[lang][k]}
+function applyLang(){document.documentElement.lang=lang;document.title=tr("title").replace("🎹 ","");["title","desc","play","clr","heart","conv","scaleLabel","tempoLabel","loadImg"].forEach(id=>{const map={title:"title",desc:"desc",play:playing?"stop":"play",clr:"clear",heart:"heart",conv:"convert",scaleLabel:"scale",tempoLabel:"tempo",loadImg:"load"};$(id).textContent=tr(map[id])});$("lang").textContent=tr("switch");$("sc").options[0].text=tr("penta");$("sc").options[1].text=tr("all")}
+function $(id){return document.getElementById(id)}
+let playing=false;document.getElementById("lang").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem("briv-lang",lang);applyLang()};
 let g=Array.from({length:R},()=>Array(C).fill(0)),img=null,step=-1,timer=null,ac=null,paint=1,down=false;
 let cw,ch;
 function size(){const w=cv.clientWidth;cv.width=w*devicePixelRatio;cv.height=w*R/C*devicePixelRatio;cw=cv.width/C;ch=cv.height/R;draw()}
@@ -62,8 +68,8 @@ function tick(){
 }
 const pb=document.getElementById('play');
 pb.onclick=()=>{
- if(timer){clearTimeout(timer);timer=null;step=-1;pb.textContent='▶ 再生';draw();return}
- ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();pb.textContent='■ 停止';step=-1;tick();
+ if(timer){clearTimeout(timer);timer=null;step=-1;pb.textContent=tr('play');playing=false;draw();return}
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();pb.textContent=tr('stop');playing=true;step=-1;tick();
 };
 document.getElementById('clr').onclick=()=>{
  if(timer){clearTimeout(timer);timer=null;pb.textContent='▶ 再生'}
@@ -75,12 +81,12 @@ document.getElementById('f').onchange=e=>{
  const f=e.target.files[0];if(!f)return;
  const im=new Image(),url=URL.createObjectURL(f);
  im.onload=()=>{URL.revokeObjectURL(url);img=im;document.getElementById('conv').disabled=false;draw()};
- im.onerror=()=>{URL.revokeObjectURL(url);document.getElementById('conv').disabled=true;alert('この画像を読み込めませんでした。別の画像を選んでください。')};
+ im.onerror=()=>{URL.revokeObjectURL(url);document.getElementById('conv').disabled=true;alert(tr('badImage'))};
  im.src=url};
 document.getElementById('conv').onclick=()=>{
  if(!img)return;const t=document.createElement('canvas');t.width=C;t.height=R;const q=t.getContext('2d');
  q.fillStyle='#fff';q.fillRect(0,0,C,R);q.drawImage(img,0,0,C,R);const d=q.getImageData(0,0,C,R).data;
  for(let r=0;r<R;r++)for(let i=0;i<C;i++){const k=(r*C+i)*4;g[r][i]=(d[k]+d[k+1]+d[k+2])/3<128?1:0}
  img=null;draw()};
-addEventListener('resize',size);size();
+addEventListener('resize',size);size();applyLang();
 </script></body></html>
