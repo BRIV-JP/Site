@@ -268,13 +268,13 @@ svg text{font-family:inherit}
 </section>
 
 <section class="ch" id="ch6" style="--c:var(--a6)">
-<div class="chh"><i>6</i><div><h2>電気分解</h2><p>塗化銅で基本、硝酸銀で計算力！</p></div></div>
+<div class="chh"><i>6</i><div><h2>電気分解</h2><p>塩化銅で基本、硝酸銀で計算力！</p></div></div>
 
 <div class="step"><span class="pill">STEP 1</span><h3>まずはルール</h3>
 <svg viewBox="0 0 360 170" style="width:100%;max-width:460px;display:block;margin:6px auto" aria-label="電気分解の図"><rect x="130" y="8" width="100" height="34" rx="8" fill="#e9a912"/><text x="180" y="31" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">電源</text><text x="118" y="30" font-size="20" fill="#3b8de8" text-anchor="middle" font-weight="900">−</text><text x="242" y="30" font-size="20" fill="#ff7a59" text-anchor="middle" font-weight="900">+</text><path d="M130 25H80V70M230 25H280V70" fill="none" stroke="#8a8798" stroke-width="3"/><path d="M40 62V140a10 10 0 0 0 10 10H310a10 10 0 0 0 10-10V62" fill="none" stroke="#8a8798" stroke-width="4"/><rect x="42" y="88" width="276" height="60" fill="#3b8de833"/><rect x="72" y="66" width="16" height="74" rx="3" fill="#8a8798"/><rect x="272" y="66" width="16" height="74" rx="3" fill="#8a8798"/><g font-size="13" font-weight="800" text-anchor="middle"><text x="80" y="164" fill="#3b8de8">陰極：還元</text><text x="280" y="164" fill="#ff7a59">陽極：酸化</text></g><circle cx="105" cy="25" r="8" fill="#ffd54a"/><text x="105" y="29" font-size="10" fill="#7a4b00" text-anchor="middle" font-weight="800">e⁻</text></svg>
 <ol class="rules"><li>電源の<b>正極</b>につないだ電極が<b>陽極</b>、<b>負極</b>につないだのが<b>陰極</b></li><li><b>陽極では酸化</b>（e⁻ を出す）、<b>陰極では還元</b>（e⁻ をうけ取る）</li><li>e⁻ は、電源の負極 → 陰極、陽極 → 電源の正極</li><li>Pt（白金）や C（炭素）の電極は、それ自身は反応しない</li></ol></div>
 
-<div class="step"><span class="pill">STEP 2</span><h3>塗化銅(Ⅱ)水溶液（Pt または C 電極）</h3>
+<div class="step"><span class="pill">STEP 2</span><h3>塩化銅(Ⅱ)水溶液（Pt または C 電極）</h3>
 <div class="tw"><table><tr><th>電極</th><th>反応式</th><th>観察</th></tr><tr><td>陰極</td><td>Cu²⁺ + 2e⁻ → Cu</td><td><b>赤色の銅</b>が析出</td></tr><tr><td>陽極</td><td>2Cl⁻ → Cl₂ + 2e⁻</td><td><b>黄緑色で刺激臭</b>の塩素</td></tr><tr><td>全体</td><td>CuCl₂ → Cu + Cl₂</td><td>青色がうすくなる</td></tr></table></div>
 <div class="box tip">💡 塩素の確認：湿らせた<b>ヨウ化カリウムデンプン紙</b>が<b>青紫色</b>に変わるよ。</div></div>
 
@@ -629,7 +629,7 @@ const dict=new Map([["化学 期末 完全攻略ブック","Chemistry Final Exam
 ["充電は","For charging, connect"],
 ["電源の＋を電池の＋に","the power supply’s positive terminal to the battery’s positive terminal"],
 ["つなぎ、全部が逆になる","; the reactions then run in reverse."],
-["塗化銅で基本、硝酸銀で計算力！","Master the basics with copper(II) chloride and calculation skills with silver nitrate!"],
+["塩化銅で基本、硝酸銀で計算力！","Master the basics with copper(II) chloride and calculation skills with silver nitrate!"],
 ["まずはルール","First, the rules"],
 ["につないだ電極が","The electrode connected to the"],
 ["陽極","Anode"],
@@ -639,7 +639,7 @@ const dict=new Map([["化学 期末 完全攻略ブック","Chemistry Final Exam
 ["（e⁻ をうけ取る）","(accepts e⁻)."],
 ["e⁻ は、電源の負極 → 陰極、陽極 → 電源の正極","Electrons flow from the power supply’s negative terminal to the cathode, and from the anode to the positive terminal."],
 ["Pt（白金）や C（炭素）の電極は、それ自身は反応しない","Pt (platinum) and C (carbon) electrodes do not themselves react."],
-["塗化銅(Ⅱ)水溶液（Pt または C 電極）","Copper(II) chloride solution (Pt or C electrodes)"],
+["塩化銅(Ⅱ)水溶液（Pt または C 電極）","Copper(II) chloride solution (Pt or C electrodes)"],
 ["電極","Electrode"],
 ["観察","Observation"],
 ["赤色の銅","Reddish-brown copper"],
@@ -692,6 +692,60 @@ const dict=new Map([["化学 期末 完全攻略ブック","Chemistry Final Exam
 ["Q = It、n(e⁻) = Q ÷ 9.65×10⁴、係数比で物質量","Q = It; n(e⁻) = Q ÷ 9.65×10⁴; use stoichiometric ratios to find amounts."],
 ["🎉 全章そろったよ！問題集ノートをもう一周して本番へ。応援してるよ！","🎉 You’ve covered every chapter! Review your workbook once more and get ready for the exam. You’ve got this!"]]);
 const originals=new WeakMap();
+dict.set("CuCl₂・AgNO₃","CuCl₂ & AgNO₃");
+dict.set("(5) H₂S の S：","(5) S in H₂S:");
+dict.set("(6) CH₄ の C：","(6) C in CH₄:");
+dict.set("(7) FeO の Fe：","(7) Fe in FeO:");
+dict.set("(8) Fe₂O₃ の Fe：","(8) Fe in Fe₂O₃:");
+dict.set("(9) CO₃²⁻ の C：","(9) C in CO₃²⁻:");
+dict.set("(10) CuCl₂ の Cu：","(10) Cu in CuCl₂:");
+dict.set("(11) (COOH)₂ の C：","(11) C in (COOH)₂:");
+dict.set("(12) K₂Cr₂O₇ の Cr：","(12) Cr in K₂Cr₂O₇:");
+dict.set("(13) HCl の Cl：","(13) Cl in HCl:");
+dict.set("(14) HClO の Cl：","(14) Cl in HClO:");
+dict.set("N は −3 と +5","N is −3 and +5");
+dict.set("(16) NaH の H：","(16) H in NaH:");
+dict.set("(17) CaH₂ の H：","(17) H in CaH₂:");
+dict.set("(18) H₂O₂ の O：","(18) O in H₂O₂:");
+dict.set("KMnO₄（酸性）","KMnO₄ (acidic)");
+dict.set("KMnO₄（中性・塩基性）","KMnO₄ (neutral / basic)");
+dict.set("m = 溶質の物質量(mol) ÷","m = amount of solute (mol) ÷");
+dict.set("＝デルタ。「変化した量」を表すギリシャ文字","= delta, the Greek letter representing a change in a quantity.");
+dict.set("＝temperature（温度）。Δt は温度の変化量","= temperature. Δt is the change in temperature.");
+dict.set("＝b は boiling（沸騰）。沸点上昇度","= b stands for boiling; Δtb is the boiling-point elevation.");
+dict.set("＝f は freezing（凍結）。凝固点降下度","= f stands for freezing; Δtf is the freezing-point depression.");
+dict.set("＝比例定数。単位のケルビン K とは別もの","= proportionality constant; it is not the kelvin unit K.");
+dict.set("＝モル沸点上昇／モル凝固点降下","= molal boiling-point elevation / freezing-point depression constants.");
+dict.set("＝molality（質量モル濃度）","= molality.");
+dict.set("＝分子量（molecular weight）","= molar mass (molecular weight).");
+dict.set("＝weight（溶質の質量, g）","= weight (mass of solute, g).");
+dict.set("＝溶媒の質量（kg）","= mass of solvent (kg).");
+dict.set("＝mole（物質量の単位）","= mole, the unit for amount of substance.");
+dict.set("Δt = K × m、m の分母は","Δt = K × m. The denominator in m is");
+dict.set("溶媒の kg","the mass of the solvent in kg.");
+dict.set("（NaCl は2、CaCl₂ は3）で比べる","(2 for NaCl and 3 for CaCl₂).");
+dict.set("。同じ形で覚えられるよ。モル濃度 c = n/V を使うと"," . Remember the same form. Using molar concentration c = n/V gives");
+dict.set("＝ギリシャ文字のパイ。P（pressure＝圧力）にあたる文字。円周率ではない！","= the Greek letter pi, corresponding to P for pressure. It is not the mathematical constant π used for circles!");
+dict.set("＝volume（体積, L）","= volume (L).");
+dict.set("＝number of moles（物質量, mol）","= number of moles (mol).");
+dict.set("＝気体定数。記号のまま覚えよう","= gas constant. Learn it by its symbol.");
+dict.set("＝temperature（絶対温度, K）","= temperature (absolute temperature, K).");
+dict.set("＝concentration（モル濃度, mol/L）","= concentration (molar concentration, mol/L).");
+dict.set("＝パスカル（圧力の単位）","= pascal, the unit of pressure.");
+dict.set("HCl（H⁺・Cl⁻）","HCl (H⁺ and Cl⁻)");
+dict.set("＝ナノメートル（10⁻⁹ m）","= nanometer (10⁻⁹ m).");
+dict.set("＝solution（溶液）が語源","= from “solution.”");
+dict.set("＝gelatin（ゼラチン）が語源","= from “gelatin.”");
+dict.set("＝aero（空気）＋ sol（霧・煙の分類名）","= aero (air) + sol (a type of mist or smoke).");
+dict.set("＝argentum（銀）","= argentum, Latin for silver.");
+dict.set("＝水酸化鉄(Ⅲ)。(Ⅲ)は鉄の酸化数 +3","= iron(III) hydroxide. (III) indicates an oxidation state of +3 for iron.");
+dict.set("起電力","Electromotive force");
+dict.set("陽極では酸化","Oxidation occurs at the anode");
+dict.set("陰極では還元","reduction occurs at the cathode");
+dict.set("Ag⁺ + e⁻ → Ag（銀が析出）","Ag⁺ + e⁻ → Ag (silver is deposited)");
+dict.set("2H₂O → O₂ + 4H⁺ + 4e⁻（酸素が発生）","2H₂O → O₂ + 4H⁺ + 4e⁻ (oxygen gas is produced)");
+dict.set("電気量","Electric charge");
+dict.set("✅ どこでも同じ流れ：","✅ The same sequence applies every time:");
 const jp=/[\\u3040-\\u30ff\\u3400-\\u9fff]/;
 const button=document.getElementById("briv-chem-lang");
 const walker=document.createTreeWalker(document.querySelector(".wrap"),NodeFilter.SHOW_TEXT);
