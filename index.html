@@ -54,8 +54,8 @@ const CONFIG = { owner: "", repo: "", hide: ["assets", "css", "js", "img", "imag
 const $ = id => document.getElementById(id);
 let lang = localStorage.getItem("briv-lang") === "en" ? "en" : "ja";
 const words = {
- ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:"GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。",restricted:"GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。",listError:"一覧を読み込めませんでした（{status}）。",unexpected:"GitHubから予期しない形式の応答が返されました。",error:"読み込み中にエラーが発生しました。",notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
- en:{search:"🔍 Search files",searchAria:"Search by file name",loading:"Loading…",config:"Set the owner and repository name in CONFIG.",rate:"The GitHub API rate limit has been reached. Please wait and reload.",restricted:"Access to the GitHub API is temporarily restricted. Please wait and try again.",listError:"Could not load the file list ({status}).",unexpected:"GitHub returned an unexpected response.",error:"An error occurred while loading.",notFound:"No matching files found.",empty:"No files yet. Add an HTML or PDF file to get started!",home:"🏠 Home",folder:"Folder",open:"Open in new tab",back:"← Back to list",view:" — file preview",hero:"📚 BRIV Library",sub:"New additions whenever inspiration strikes",switch:"日本語"}
+ ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:"GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。",restricted:"GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。",listError:"一覧を読み込めませんでした（{status}）。",unexpected:"GitHubから予期しない形式の応答が返されました。",error:"読み込み中にエラーが発生しました。",notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",emptyLanguage:"この言語で表示できるファイルはまだありません。",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
+ en:{search:"🔍 Search files",searchAria:"Search by file name",loading:"Loading…",config:"Set the owner and repository name in CONFIG.",rate:"The GitHub API rate limit has been reached. Please wait and reload.",restricted:"Access to the GitHub API is temporarily restricted. Please wait and try again.",listError:"Could not load the file list ({status}).",unexpected:"GitHub returned an unexpected response.",error:"An error occurred while loading.",notFound:"No matching files found.",empty:"No files yet. Add an HTML or PDF file to get started!",emptyLanguage:"No files are available in this language yet.",home:"🏠 Home",folder:"Folder",open:"Open in new tab",back:"← Back to list",view:" — file preview",hero:"📚 BRIV Library",sub:"New additions whenever inspiration strikes",switch:"日本語"}
 };
 const tr=(k,v={})=>words[lang][k].replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");
 function applyLanguage(){
@@ -74,6 +74,28 @@ if (host.endsWith(".github.io")) {
   repo = (seg && !seg.includes(".")) ? seg : owner + ".github.io";
 }
 const enc = p => p.split("/").map(encodeURIComponent).join("/");
+
+// Files with both translations are visible in either language.
+// For future language-specific files, use names such as "tool.en.html" or "tool.ja.html".
+const FILE_META = {
+  "お絵描きサウンド.html": { languages:["ja","en"], title:{ja:"お絵描きサウンド",en:"Drawing Sound"} },
+  "ひとり楽団_Studio.html": { languages:["ja","en"], title:{ja:"ひとり楽団 Studio",en:"Solo Orchestra Studio"} },
+  "化学 期末 完全攻略ブック.html": { languages:["ja","en"], title:{ja:"化学 期末 完全攻略ブック",en:"Chemistry Study Guide"} },
+  "横幅を縮めると絵になるMIDI.html": { languages:["ja","en"], title:{ja:"横幅を縮めると絵になるMIDI",en:"MIDI Visual Experiment"} }
+};
+function supportedLanguages(i) {
+  const meta = FILE_META[i.name];
+  if (meta) return meta.languages;
+  const suffix = i.name.match(/[._-](ja|en)(?=\.[^.]+$)/i);
+  if (suffix) return [suffix[1].toLowerCase()];
+  if (i.type === "dir" || /\.(png|jpe?g|gif|webp|svg)$/i.test(i.name)) return ["ja","en"];
+  return /[ぁ-んァ-ヶ一-龠]/.test(i.name) ? ["ja"] : ["en"];
+}
+function displayName(i) {
+  const meta = FILE_META[i.name];
+  if (meta) return meta.title[lang] || meta.title.ja;
+  return pretty(i.name.replace(/[._-](ja|en)(?=\.[^.]+$)/i,""));
+}
 const SKIP = ["index.html", "404.html", "readme.md"];
 const OK = /\.(html?|pdf|png|jpe?g|gif|webp|svg)$/i;
 let path = "", items = [], loadSeq = 0;
@@ -101,20 +123,18 @@ async function load(p) {
     });
     if (r.status === 403 || r.status === 429) {
       const remaining = r.headers.get("X-RateLimit-Remaining");
-      throw new Error(remaining === "0"
-        ? "GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。"
-        : "GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。");
+      throw new Error(remaining === "0" ? tr("rate") : tr("restricted"));
     }
     if (!r.ok) throw new Error(tr("listError",{status:r.status}));
     const data = await r.json();
     if (seq !== loadSeq) return;
-    if (!Array.isArray(data)) throw new Error("GitHubから予期しない形式の応答が返されました。");
+    if (!Array.isArray(data)) throw new Error(tr("unexpected"));
     items = data.filter(i => !i.name.startsWith(".") && !SKIP.includes(i.name.toLowerCase()) &&
       (i.type === "dir" ? !CONFIG.hide.includes(i.name) : OK.test(i.name)))
       .sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name, "ja", { numeric: true }) : a.type === "dir" ? -1 : 1));
     render();
   } catch (e) {
-    if (seq === loadSeq) $("msg").textContent = e.message || "読み込み中にエラーが発生しました。";
+    if (seq === loadSeq) $("msg").textContent = e.message || tr("error");
   }
 }
 function renderCrumb() {
@@ -131,8 +151,9 @@ function renderCrumb() {
 function render() {
   const kw = $("q").value.trim().toLowerCase();
   const L = $("list"); L.textContent = "";
-  const shown = items.filter(i => i.name.toLowerCase().includes(kw));
-  $("msg").textContent = shown.length ? "" : (items.length ? tr("notFound") : tr("empty"));
+  const available = items.filter(i => i.type === "dir" || supportedLanguages(i).includes(lang));
+  const shown = available.filter(i => (i.name + " " + displayName(i)).toLowerCase().includes(kw));
+  $("msg").textContent = shown.length ? "" : (available.length ? tr("notFound") : (items.length ? tr("emptyLanguage") : tr("empty")));
   shown.forEach(i => {
     const b = document.createElement("button"); b.className = "card";
     if (i.type !== "dir") {
@@ -154,7 +175,7 @@ function render() {
     }
     const info = document.createElement("span"); info.className = "card-info";
     const ic = document.createElement("span"); ic.className = "ic"; ic.textContent = icon(i);
-    const t = document.createElement("span"); t.className = "nm"; t.textContent = pretty(i.name);
+    const t = document.createElement("span"); t.className = "nm"; t.textContent = displayName(i);
     const s = document.createElement("span"); s.className = "tp"; s.textContent = label(i); t.appendChild(s);
     info.append(ic, t); b.appendChild(info);
     b.onclick = () => i.type === "dir" ? load(i.path) : open(i);
