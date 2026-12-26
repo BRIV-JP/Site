@@ -22,6 +22,21 @@ Thanks for your interest!
 - Check the licenses and sources of any third-party code, images, audio, fonts, or other assets you add. Redrawing or tracing an image does not automatically grant permission to reuse the original.
 - Respect any project-specific license or notice.
 
+## BRIV Library language tags
+
+The BRIV Library uses an explicit file manifest in `index.html`.
+
+When adding a file that should appear in the library, add an entry to `FILE_META` using its exact repository-relative path:
+
+```js
+"tools/example.html": {
+  languages: ["ja", "en"],
+  title: { ja: "サンプル", en: "Example" }
+}
+```
+
+Use `["ja"]` for Japanese-only files, `["en"]` for English-only files, and `["ja", "en"]` when the same file supports both languages. Add localized titles when the displayed name should change with the selected language. Files without a manifest entry are intentionally hidden; language support is never guessed from a filename or extension. Shared folders remain available for navigation.
+
 ## Issues and pull requests
 
 You can use the links below to start with a simple template:
