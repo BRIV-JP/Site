@@ -26,19 +26,19 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 
 A browser-based music studio for experimenting with melodies, arranging instruments, and creating original music. It combines beginner-friendly automatic composition tools with hands-on piano-roll editing.
 
-[Open Solo Orchestra Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+[Open Solo Orchestra Studio](https://briv-jp.github.io/Site/tools/solo-orchestra-studio.html)
 
 ### Main interface
 
-![Solo Orchestra Studio main interface](hitorigakudan-main.jpg)
+![Solo Orchestra Studio main interface](assets/screenshots/hitorigakudan-main.jpg)
 
 ### Piano-roll editor and virtual keyboard
 
-![Piano-roll editor and virtual keyboard](hitorigakudan-piano-roll.jpg)
+![Piano-roll editor and virtual keyboard](assets/screenshots/hitorigakudan-piano-roll.jpg)
 
 ### Automatic composition and instrument controls
 
-![Automatic composition and instrument controls](hitorigakudan-composition.jpg)
+![Automatic composition and instrument controls](assets/screenshots/hitorigakudan-composition.jpg)
 
 ## Project files
 

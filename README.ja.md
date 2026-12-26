@@ -17,28 +17,28 @@ The projects are driven by curiosity: trying an idea, making it work in a browse
 | Project | Description |
 |---|---|
 | **BRIV Library** | A browser-based library that lists and opens supported files from this repository using the GitHub Contents API. |
-| **Drawing Sound** (お絵描きサウンド.html) | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
-| **Chemistry Study Guide** (化学 期末 完全攻略ブック.html) | A visual study resource covering high-school chemistry topics. |
-| **MIDI Visual Experiment** (横幅を縮めると絵になるMIDI.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
+| **Drawing Sound** (tools/drawing-sound.html) | Draw on a grid or import an image, then hear it as synthesized sound using the Web Audio API. It does not export MIDI files. |
+| **Chemistry Study Guide** (tools/chemistry-study-guide.html) | A visual study resource covering high-school chemistry topics. |
+| **MIDI Visual Experiment** (tools/midi-visual-experiment.html) | Load a standard MIDI file and map notes onto an image-shaped piano roll. The current parser supports Type 0/1 files using PPQN timing; later tempo changes are not applied. |
 | **ひとり楽団 Studio** | A browser-based music studio for creating and arranging music with automatic composition, chord accompaniment, piano-roll editing, MIDI import/export, and MP3 export. Includes a built-in guide for beginners. |
 
 ## ひとり楽団 Studio
 
 A browser-based music studio for experimenting with melodies, arranging instruments, and creating original music. It combines beginner-friendly automatic composition tools with hands-on piano-roll editing.
 
-[Open ひとり楽団 Studio](https://briv-jp.github.io/Site/%E3%81%B2%E3%81%A8%E3%82%8A%E6%A5%BD%E5%9B%A3_Studio.html)
+[Open ひとり楽団 Studio](https://briv-jp.github.io/Site/tools/solo-orchestra-studio.html)
 
 ### Main interface
 
-![ひとり楽団 Studio main interface](hitorigakudan-main.jpg)
+![ひとり楽団 Studio main interface](assets/screenshots/hitorigakudan-main.jpg)
 
 ### Piano-roll editor and virtual keyboard
 
-![Piano-roll editor and virtual keyboard](hitorigakudan-piano-roll.jpg)
+![Piano-roll editor and virtual keyboard](assets/screenshots/hitorigakudan-piano-roll.jpg)
 
 ### Automatic composition and instrument controls
 
-![Automatic composition and instrument controls](hitorigakudan-composition.jpg)
+![Automatic composition and instrument controls](assets/screenshots/hitorigakudan-composition.jpg)
 
 ## Project files
 

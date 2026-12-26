@@ -79,33 +79,21 @@ const enc = p => p.split("/").map(encodeURIComponent).join("/");
 // Add every publishable file here using its repository-relative path.
 // languages: ["ja"], ["en"], or ["ja","en"]. Unregistered files stay hidden.
 const FILE_META = {
-  "お絵描きサウンド.html": {
+  "tools/drawing-sound.html": {
     languages:["ja","en"],
     title:{ja:"お絵描きサウンド",en:"Drawing Sound"}
   },
-  "ひとり楽団_Studio.html": {
+  "tools/solo-orchestra-studio.html": {
     languages:["ja","en"],
     title:{ja:"ひとり楽団 Studio",en:"Solo Orchestra Studio"}
   },
-  "化学 期末 完全攻略ブック.html": {
+  "tools/chemistry-study-guide.html": {
     languages:["ja","en"],
     title:{ja:"化学 期末 完全攻略ブック",en:"Chemistry Study Guide"}
   },
-  "横幅を縮めると絵になるMIDI.html": {
+  "tools/midi-visual-experiment.html": {
     languages:["ja","en"],
     title:{ja:"横幅を縮めると絵になるMIDI",en:"MIDI Visual Experiment"}
-  },
-  "hitorigakudan-main.jpg": {
-    languages:["ja","en"],
-    title:{ja:"ひとり楽団 Studio：メイン画面",en:"Solo Orchestra Studio: Main Interface"}
-  },
-  "hitorigakudan-piano-roll.jpg": {
-    languages:["ja","en"],
-    title:{ja:"ひとり楽団 Studio：ピアノロール",en:"Solo Orchestra Studio: Piano Roll"}
-  },
-  "hitorigakudan-composition.jpg": {
-    languages:["ja","en"],
-    title:{ja:"ひとり楽団 Studio：自動作曲",en:"Solo Orchestra Studio: Auto Composition"}
   }
 };
 function supportedLanguages(i) {
@@ -119,7 +107,7 @@ function displayName(i) {
 }
 const SKIP = ["index.html", "404.html", "readme.md"];
 const OK = /\.(html?|pdf|png|jpe?g|gif|webp|svg)$/i;
-let path = "", items = [], loadSeq = 0;
+let path = "tools", items = [], loadSeq = 0;
 
 function icon(i) {
   if (i.type === "dir") return "📁";
@@ -160,7 +148,7 @@ async function load(p) {
 }
 function renderCrumb() {
   const c = $("crumb"); c.textContent = "";
-  const home = document.createElement("a"); home.textContent = tr("home"); home.onclick = () => load("");
+  const home = document.createElement("a"); home.textContent = tr("home"); home.onclick = () => load("tools");
   c.appendChild(home);
   let acc = "";
   path.split("/").filter(Boolean).forEach(s => {
