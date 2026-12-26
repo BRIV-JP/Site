@@ -54,10 +54,10 @@ const CONFIG = { owner: "", repo: "", hide: ["assets", "css", "js", "img", "imag
 const $ = id => document.getElementById(id);
 let lang = localStorage.getItem("briv-lang") === "en" ? "en" : "ja";
 const words = {
- ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:tr("rate"),restricted:tr("restricted"),listError:"一覧を読み込めませんでした（{status}）。",unexpected:tr("unexpected"),error:tr("error"),notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
+ ja:{search:"🔍 ファイル名でさがす",searchAria:"ファイル名で検索",loading:"読み込み中…",config:"ユーザー名とリポジトリ名を CONFIG に書いてください。",rate:"GitHub APIの利用上限に達しました。時間をおいてから再読み込みしてください。",restricted:"GitHub APIへのアクセスが制限されました。少し待ってから再読み込みしてください。",listError:"一覧を読み込めませんでした（{status}）。",unexpected:"GitHubから予期しない形式の応答が返されました。",error:"読み込み中にエラーが発生しました。",notFound:"見つかりませんでした",empty:"まだファイルがありません。HTML か PDF をアップロードしてね！",home:"🏠 ホーム",folder:"フォルダ",open:"別タブで開く",back:"← 一覧へ",view:" のファイル表示",hero:"📚 BRIVライブラリ",sub:"気まぐれ追加(完全不定期•不規則)",switch:"English"},
  en:{search:"🔍 Search files",searchAria:"Search by file name",loading:"Loading…",config:"Set the owner and repository name in CONFIG.",rate:"The GitHub API rate limit has been reached. Please wait and reload.",restricted:"Access to the GitHub API is temporarily restricted. Please wait and try again.",listError:"Could not load the file list ({status}).",unexpected:"GitHub returned an unexpected response.",error:"An error occurred while loading.",notFound:"No matching files found.",empty:"No files yet. Add an HTML or PDF file to get started!",home:"🏠 Home",folder:"Folder",open:"Open in new tab",back:"← Back to list",view:" — file preview",hero:"📚 BRIV Library",sub:"New additions whenever inspiration strikes",switch:"日本語"}
 };
-const tr=(k,v={})=>words[lang][k].replace(/\\{(\\w+)\\}/g,(_,n)=>v[n]??"");
+const tr=(k,v={})=>words[lang][k].replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");
 function applyLanguage(){
  document.documentElement.lang=lang;
  $("lang").textContent=tr("switch"); $("heroTitle").textContent=tr("hero"); $("heroSub").textContent=tr("sub");
