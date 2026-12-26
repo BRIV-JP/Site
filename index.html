@@ -63,7 +63,7 @@ function applyLanguage(){
  $("lang").textContent=tr("switch"); $("heroTitle").textContent=tr("hero"); $("heroSub").textContent=tr("sub");
  $("q").placeholder=tr("search"); $("q").setAttribute("aria-label",tr("searchAria"));
  $("back").textContent=tr("back"); $("ext").textContent=tr("open");
- renderCrumb(); if(items.length) render();
+ renderCrumb(); if(items.length) render(); else $("msg").textContent=tr("loading");
 }
 $("lang").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem("briv-lang",lang);applyLanguage();};
 let owner = CONFIG.owner, repo = CONFIG.repo;
